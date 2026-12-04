@@ -36,6 +36,10 @@ add_library(semplice_ui STATIC
     SearchVm.cpp
     CoverImageProvider.h
     CoverImageProvider.cpp
+    CoverPalette.h
+    CoverPalette.cpp
+    LyricsVm.h
+    LyricsVm.cpp
     AppController.h
     AppController.cpp
 )

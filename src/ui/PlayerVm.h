@@ -13,6 +13,7 @@ class PlayerVm : public QObject {
     Q_OBJECT
     Q_PROPERTY(bool hasTrack READ hasTrack NOTIFY changed FINAL)
     Q_PROPERTY(bool playing READ playing NOTIFY changed FINAL)
+    Q_PROPERTY(qint64 trackId READ trackId NOTIFY changed FINAL)   // 0 = nothing; the track tables mark this row
     Q_PROPERTY(QString headerText READ headerText NOTIFY changed FINAL)
     Q_PROPERTY(bool headerIsDiscography READ headerIsDiscography NOTIFY changed FINAL)
     Q_PROPERTY(bool headerClickable READ headerClickable NOTIFY changed FINAL)
@@ -38,6 +39,7 @@ public:
 
     bool hasTrack() const { return m_service && m_service->currentTrack().has_value(); }
     bool playing() const { return m_service && m_service->state() == PlayState::Playing; }
+    qint64 trackId() const { return hasTrack() ? m_service->currentTrack()->id.value : 0; }
     QString headerText() const;
     bool headerIsDiscography() const;
     bool headerClickable() const;

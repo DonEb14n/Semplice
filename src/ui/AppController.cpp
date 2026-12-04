@@ -150,6 +150,21 @@ AppController::AppController(ISettings& settings, ShellVm& shell, QObject* paren
     m_thread.start();
 
     m_playerVm.setVolumeSource(&settings);
+    connect(&m_playerVm, &PlayerVm::changed, this, [this] {   // the full-screen player shows the words of this track
+        const PlaybackService* service = m_playerVm.service();
+        if (service && service->currentTrack())
+            m_lyrics.setTrack(service->currentTrack()->absolutePath, service->currentTrack()->id.value);
+        else
+            m_lyrics.setTrack({});
+    });
+    connect(&m_playerVm, &PlayerVm::positionChanged, this, [this] { m_lyrics.setPosition(m_playerVm.position()); });
+    wireLyricsSync();
+    // the Discord status follows the player (nothing is sent while the switch is off)
+    m_discord.setApplicationId(m_settingsVm.discordApplicationId());
+    m_discord.setEnabled(m_settingsVm.discordEnabled());
+    connect(&m_settingsVm, &SettingsVm::discordChanged, this, [this] { m_discord.setEnabled(m_settingsVm.discordEnabled()); });
+    connect(&m_playerVm, &PlayerVm::changed, this, &AppController::updateDiscord);
+    connect(&m_playerVm, &PlayerVm::positionChanged, this, &AppController::updateDiscord);
 
     // engine -> GUI
     connect(m_engine, &LibraryEngine::noLibraryYet, this, [this] { setStartup(NoLibraryYet); });
@@ -321,7 +336,7 @@ AppController::AppController(ISettings& settings, ShellVm& shell, QObject* paren
         if (m_shareTokens.contains(token))
             m_shareVm.setProgress(done, total);
     });
-    connect(m_engine, &LibraryEngine::shareFinished, this, [this](int token, bool isImport, int code, int added, int skipped, int tracks, int playlists) {
+    connect(m_engine, &LibraryEngine::shareFinished, this, [this](int token, bool isImport, int code, int added, int skipped, int tracks, int playlists, int timed, int untimed) {
         if (token != 0 && !m_shareTokens.remove(token))
             return;
         m_shareVm.finished();
@@ -338,10 +353,18 @@ AppController::AppController(ISettings& settings, ShellVm& shell, QObject* paren
             m_banners.error(isImport ? QStringLiteral("share_import_failed") : QStringLiteral("share_export_failed"), 0, QString::number(code));
         else if (!isImport)
             m_banners.info(QStringLiteral("share_exported"));
-        else if (tracks > 0 || playlists > 0 || added > 0)
-            m_banners.info(QStringLiteral("share_imported"), tracks);
-        else
-            m_banners.info(QStringLiteral("share_nothing_new"), skipped);
+        else {
+            if (tracks > 0)
+                m_banners.info(QStringLiteral("share_imported"), tracks);
+            else if (playlists > 0 || added > 0)
+                m_banners.info(QStringLiteral("share_lists_added"));
+            else if (timed == 0 && untimed == 0 && m_importedTiming == 0)
+                m_banners.info(QStringLiteral("share_nothing_new"), skipped);
+            if (timed > 0)
+                m_banners.info(QStringLiteral("share_timing_added"), timed);
+            if (untimed > 0)
+                m_banners.error(QStringLiteral("share_timing_failed"), untimed);
+        }
     });
 
     // GUI -> engine
@@ -879,6 +902,81 @@ namespace semplice {
 // Where the files go depends on the page they were dropped on: an open artist gets a new album with that artist
 // preselected, an open album / playlist gets the files appended, an open Add window takes them, anything else
 // opens Add album (it turns into Add playlist when the files do not look like one album).
+// tap-to-sync of lyrics: the track plays again from its start (and over, if it ends before every line is marked); to save,
+// the player lets go of the file, the engine writes it, and the music goes on where it was
+void AppController::wireLyricsSync()
+{
+    connect(&m_lyrics, &LyricsVm::syncStarted, this, [this] {
+        if (!m_playback)
+            return;
+        PlaybackService& service = m_playback->service;
+        if (!m_syncRepeat)
+            m_syncRepeat = service.repeat();
+        service.setRepeat(RepeatMode::One);
+        service.seek(0);
+        service.play();
+    });
+    connect(&m_lyrics, &LyricsVm::syncEnded, this, [this] {
+        if (m_playback && m_syncRepeat)
+            m_playback->service.setRepeat(*m_syncRepeat);
+        m_syncRepeat.reset();
+    });
+    connect(&m_lyrics, &LyricsVm::seekRequested, this, [this](qint64 ms) {
+        if (m_playback)
+            m_playback->service.seek(ms);
+    });
+    connect(&m_lyrics, &LyricsVm::saveRequested, this, &AppController::saveLyricsOfPlayingFile);
+    // an imported .smpl brings timing for the track the player has loaded: written the same way
+    connect(m_engine, &LibraryEngine::lyricsHeld, this, [this](qint64 trackId, const QString& lrc) {
+        m_importedTiming = trackId;
+        saveLyricsOfPlayingFile(trackId, lrc);
+    });
+    connect(m_engine, &LibraryEngine::lyricsSaved, this, [this](qint64 trackId, const QString& lrc, int code) {
+        m_lyrics.saved(trackId, lrc, code == 0);
+        const bool imported = m_importedTiming == trackId;
+        if (imported) {
+            m_importedTiming = 0;
+            m_lyrics.reload();
+        }
+        if (code == 0 && imported)
+            m_banners.info(QStringLiteral("share_timing_added"), 1);
+        else if (code == 0)
+            m_banners.info(QStringLiteral("lyrics_saved"));
+        else
+            m_banners.error(QStringLiteral("lyrics_save_failed"), 0, QString::number(code));
+        if (!m_playback)
+            return;
+        PlaybackService& service = m_playback->service;
+        service.play();
+        service.seek(m_afterLyrics.positionMs);
+        if (!m_afterLyrics.playing)
+            service.pause();
+    });
+}
+
+// the player lets go of the file for the moment of writing and then goes on where it was
+void AppController::saveLyricsOfPlayingFile(qint64 trackId, const QString& lrc)
+{
+    if (!m_playback)
+        return;
+    PlaybackService& service = m_playback->service;
+    m_afterLyrics = {service.positionMs(), service.state() == PlayState::Playing};
+    service.stop();
+    m_backend.unload();
+    QMetaObject::invokeMethod(m_engine, "saveLyrics", Qt::QueuedConnection, Q_ARG(qint64, trackId), Q_ARG(QString, lrc));
+}
+
+void AppController::updateDiscord()
+{
+    platform::DiscordPresence::Playing now;
+    const PlaybackService* service = m_playerVm.service();
+    if (service && service->currentTrack()) {
+        const PlayableTrack& track = *service->currentTrack();
+        now = {track.title, track.artist, track.albumTitle, m_playerVm.position(), m_playerVm.duration(), m_playerVm.playing()};
+    }
+    m_discord.update(now);
+}
+
 void AppController::importShareFile(const QUrl& file)
 {
     if (!file.isLocalFile() || m_startup != Ready)

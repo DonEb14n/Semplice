@@ -338,6 +338,132 @@
     </message>
 </context>
 <context>
+    <name>FullPlayer</name>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="191"/>
+        <source>The lyrics could not be saved. Try again.</source>
+        <translation>Не удалось сохранить текст. Попробуйте ещё раз.</translation>
+    </message>
+    <message>
+        <source>Tap Space when the bright line begins. Backspace takes a mark back.</source>
+        <translation type="vanished">Нажимайте пробел, когда начинается яркая строка. Backspace отменяет отметку.</translation>
+    </message>
+    <message>
+        <source>Mark line</source>
+        <translation type="vanished">Отметить строку</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="192"/>
+        <source>Tap Space the moment the next line begins: the highlight moves to it. Backspace takes a tap back.</source>
+        <translation>Нажимайте пробел в тот момент, когда начинается следующая строка: подсветка перейдёт на неё. Backspace отменяет нажатие.</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="201"/>
+        <source>Next line</source>
+        <translation>Следующая строка</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="202"/>
+        <source>Undo</source>
+        <translation>Отменить отметку</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="203"/>
+        <source>Start over</source>
+        <translation>Начать заново</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="204"/>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="205"/>
+        <source>Save timing</source>
+        <translation>Сохранить разметку</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="270"/>
+        <source>Time the lyrics again</source>
+        <translation>Разметить текст заново</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="270"/>
+        <source>Sync lyrics</source>
+        <translation>Синхронизировать текст</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="288"/>
+        <source>Hide lyrics</source>
+        <translation>Скрыть текст песни</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="288"/>
+        <source>Show lyrics</source>
+        <translation>Показать текст песни</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="308"/>
+        <source>Leave full screen</source>
+        <translation>Выйти из полноэкранного режима</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="384"/>
+        <source>Shuffle</source>
+        <translation>Перемешать</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="393"/>
+        <source>Previous</source>
+        <translation>Предыдущий</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="403"/>
+        <source>Pause</source>
+        <translation>Пауза</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="403"/>
+        <source>Play</source>
+        <translation>Воспроизвести</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="412"/>
+        <source>Next</source>
+        <translation>Следующий</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="422"/>
+        <source>Repeat: off</source>
+        <translation>Повтор: выкл.</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="422"/>
+        <source>Repeat: all</source>
+        <translation>Повтор: все</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="422"/>
+        <source>Repeat: current track</source>
+        <translation>Повтор: текущий трек</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="435"/>
+        <source>Unmute</source>
+        <translation>Включить звук</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="435"/>
+        <source>Mute</source>
+        <translation>Выключить звук</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/FullPlayer.qml" line="451"/>
+        <source>Queue</source>
+        <translation>Очередь</translation>
+    </message>
+</context>
+<context>
     <name>HomePage</name>
     <message>
         <location filename="../src/qml/pages/HomePage.qml" line="73"/>
@@ -504,7 +630,7 @@
     </message>
     <message>
         <location filename="../src/qml/panels/LibraryPanel.qml" line="54"/>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="229"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="233"/>
         <source>Album</source>
         <translation>Альбом</translation>
     </message>
@@ -514,17 +640,17 @@
         <translation>Плейлист</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="137"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="113"/>
         <source>View and sorting</source>
         <translation>Вид и сортировка</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="161"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="165"/>
         <source>View</source>
         <translation>Вид</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="165"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="169"/>
         <source>List</source>
         <translation>Список</translation>
     </message>
@@ -537,77 +663,77 @@
         <translation type="vanished">Очень крупные значки (3 в ряд)</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="166"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="170"/>
         <source>Extra large icons (2 per row)</source>
         <translation>Очень крупные значки (2 в ряд)</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="167"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="171"/>
         <source>Large icons (3 per row)</source>
         <translation>Крупные значки (3 в ряд)</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="183"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="187"/>
         <source>Sort</source>
         <translation>Сортировка</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="190"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="194"/>
         <source>A to Z</source>
         <translation>От А до Я</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="190"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="194"/>
         <source>Newest first</source>
         <translation>Сначала новые</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="190"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="194"/>
         <source>Newest year first</source>
         <translation>Сначала новые годы</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="199"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="203"/>
         <source>Z to A</source>
         <translation>От Я до А</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="199"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="203"/>
         <source>Oldest first</source>
         <translation>Сначала старые</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="199"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="203"/>
         <source>Oldest year first</source>
         <translation>Сначала старые годы</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="204"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="208"/>
         <source>Alphabetical</source>
         <translation>По алфавиту</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="204"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="208"/>
         <source>Recent</source>
         <translation>Недавние</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="218"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="222"/>
         <source>Filter</source>
         <translation>Фильтр</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="223"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="227"/>
         <source>Hidden</source>
         <translation>Скрытые</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="229"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="233"/>
         <source>Single</source>
         <translation>Сингл</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="230"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="234"/>
         <source>EP</source>
         <translation>Мини-альбом</translation>
     </message>
@@ -616,7 +742,7 @@
         <translation type="vanished">Недавно добавленные</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="204"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="208"/>
         <source>Year</source>
         <translation>Год</translation>
     </message>
@@ -629,7 +755,7 @@
         <translation type="vanished">Мини-альбомы</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="230"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="234"/>
         <source>Live</source>
         <translation>Концертные</translation>
     </message>
@@ -638,27 +764,27 @@
         <translation type="vanished">Сборники</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="231"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="235"/>
         <source>Other</source>
         <translation>Другое</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="231"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="235"/>
         <source>Compilation</source>
         <translation>Сборник</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="350"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="354"/>
         <source>No playlists yet</source>
         <translation>Плейлистов пока нет</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="350"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="354"/>
         <source>No artists yet</source>
         <translation>Исполнителей пока нет</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/LibraryPanel.qml" line="350"/>
+        <location filename="../src/qml/panels/LibraryPanel.qml" line="354"/>
         <source>No albums yet</source>
         <translation>Альбомов пока нет</translation>
     </message>
@@ -798,62 +924,67 @@
 <context>
     <name>PlayerPanel</name>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="50"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="51"/>
         <source>Discography</source>
         <translation>Дискография</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="57"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="58"/>
         <source>Nothing is playing</source>
         <translation>Ничего не играет</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="78"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="68"/>
+        <source>Full screen</source>
+        <translation>Во весь экран</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="90"/>
         <source>Shuffle</source>
         <translation>Перемешать</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="88"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="100"/>
         <source>Previous</source>
         <translation>Предыдущий</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="98"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="110"/>
         <source>Pause</source>
         <translation>Пауза</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="98"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="110"/>
         <source>Play</source>
         <translation>Воспроизвести</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="108"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="120"/>
         <source>Next</source>
         <translation>Следующий</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="118"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="130"/>
         <source>Repeat: off</source>
         <translation>Повтор: выкл.</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="118"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="130"/>
         <source>Repeat: all</source>
         <translation>Повтор: всё</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="118"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="130"/>
         <source>Repeat: current track</source>
         <translation>Повтор: текущий трек</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="136"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="148"/>
         <source>Collapse the player</source>
         <translation>Свернуть плеер</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/PlayerPanel.qml" line="136"/>
+        <location filename="../src/qml/panels/PlayerPanel.qml" line="148"/>
         <source>Expand the player</source>
         <translation>Развернуть плеер</translation>
     </message>
@@ -1033,7 +1164,7 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="216"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="331"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="349"/>
         <source>Window placement</source>
         <translation>Расположение окон</translation>
     </message>
@@ -1064,8 +1195,8 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="253"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="298"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="347"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="316"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="365"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
@@ -1081,19 +1212,49 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="259"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="265"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="269"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="275"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="283"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="287"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="293"/>
         <source>Open</source>
         <translation>Открыть</translation>
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="262"/>
+        <source>Integrations</source>
+        <translation>Интеграции</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="264"/>
+        <source>Discord status</source>
+        <translation>Статус в Discord</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="265"/>
+        <source>Not set up in this version</source>
+        <translation>Не настроено в этой версии</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="267"/>
+        <source>On</source>
+        <translation>Вкл.</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="267"/>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="274"/>
+        <source>When on, the title and artist of the playing track are given to the Discord app on this computer, which shows them to others.</source>
+        <translation>Если включено, название и артист играющего трека передаются приложению Discord на этом компьютере, а оно показывает их другим.</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="280"/>
         <source>About</source>
         <translation>О программе</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="264"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="282"/>
         <source>GitHub</source>
         <translation>GitHub</translation>
     </message>
@@ -1102,28 +1263,28 @@
         <translation type="vanished">Официальный сайт</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="268"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="286"/>
         <source>License</source>
         <translation>Лицензия</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="272"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="290"/>
         <source>Support</source>
         <translation>Поддержка</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="274"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="292"/>
         <source>Patreon</source>
         <translation>Patreon</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="287"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="305"/>
         <source>Version: %1</source>
         <translation>Версия: %1</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="306"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="355"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="324"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="373"/>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
@@ -1150,13 +1311,13 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SharePage.qml" line="174"/>
-        <location filename="../src/qml/pages/SharePage.qml" line="338"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="341"/>
         <source>Show less</source>
         <translation>Свернуть</translation>
     </message>
     <message>
         <location filename="../src/qml/pages/SharePage.qml" line="174"/>
-        <location filename="../src/qml/pages/SharePage.qml" line="338"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="341"/>
         <source>Show more</source>
         <translation>Показать больше</translation>
     </message>
@@ -1177,24 +1338,29 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SharePage.qml" line="199"/>
-        <location filename="../src/qml/pages/SharePage.qml" line="268"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="270"/>
         <source>Genres</source>
         <translation>Жанры</translation>
     </message>
     <message>
         <location filename="../src/qml/pages/SharePage.qml" line="200"/>
-        <location filename="../src/qml/pages/SharePage.qml" line="269"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="271"/>
         <source>Lyric language</source>
         <translation>Язык текстов</translation>
     </message>
     <message>
         <location filename="../src/qml/pages/SharePage.qml" line="201"/>
-        <location filename="../src/qml/pages/SharePage.qml" line="270"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="272"/>
         <source>Mood</source>
         <translation>Настроение</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SharePage.qml" line="257"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="258"/>
+        <source>Already in your library: only the lyric timing is added.</source>
+        <translation>Уже есть в вашей библиотеке: добавляется только разметка текста.</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SharePage.qml" line="259"/>
         <source>Already in your library: it is skipped.</source>
         <translation>Уже есть в вашей библиотеке: будет пропущено.</translation>
     </message>
@@ -1204,37 +1370,42 @@
         <translation>Плейлист с таким названием уже есть: этот будет добавлен как копия.</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SharePage.qml" line="265"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="267"/>
         <source>Release date</source>
         <translation>Дата выхода</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SharePage.qml" line="285"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="287"/>
         <source>Title</source>
         <translation>Название</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SharePage.qml" line="286"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="288"/>
         <source>Time</source>
         <translation>Время</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SharePage.qml" line="352"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="313"/>
+        <source>In your library: gets lyric timing</source>
+        <translation>Уже в библиотеке: получит разметку текста</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SharePage.qml" line="355"/>
         <source>Loading...</source>
         <translation>Загрузка...</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SharePage.qml" line="374"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="377"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SharePage.qml" line="382"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="385"/>
         <source>Save the file</source>
         <translation>Сохранить файл</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SharePage.qml" line="382"/>
+        <location filename="../src/qml/pages/SharePage.qml" line="385"/>
         <source>Add to the library</source>
         <translation>Добавить в библиотеку</translation>
     </message>
@@ -1319,7 +1490,7 @@
 <context>
     <name>TrackRowItem</name>
     <message>
-        <location filename="../src/qml/components/TrackRowItem.qml" line="100"/>
+        <location filename="../src/qml/components/TrackRowItem.qml" line="107"/>
         <source>More</source>
         <translation>Ещё</translation>
     </message>
@@ -1554,17 +1725,17 @@
 <context>
     <name>semplice::AppController</name>
     <message>
-        <location filename="../src/ui/AppController.cpp" line="239"/>
+        <location filename="../src/ui/AppController.cpp" line="254"/>
         <source>Merge the artists?</source>
         <translation>Объединить исполнителей?</translation>
     </message>
     <message>
-        <location filename="../src/ui/AppController.cpp" line="240"/>
+        <location filename="../src/ui/AppController.cpp" line="255"/>
         <source>&quot;%1&quot; is already the name of a hidden artist (it only appears on tracks). Their tracks and albums will be added to this artist and the other profile disappears.</source>
         <translation>«%1» уже называется скрытый исполнитель (он виден только в треках). Его треки и альбомы будут добавлены этому исполнителю, а другой профиль исчезнет.</translation>
     </message>
     <message>
-        <location filename="../src/ui/AppController.cpp" line="241"/>
+        <location filename="../src/ui/AppController.cpp" line="256"/>
         <source>There already is an artist called &quot;%1&quot;. Both discographies will become one under this artist, and the other profile disappears.</source>
         <translation>Исполнитель «%1» уже существует. Обе дискографии станут одной у этого исполнителя, а другой профиль исчезнет.</translation>
     </message>
@@ -1610,7 +1781,7 @@
 <context>
     <name>semplice::BannerVm</name>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="32"/>
+        <location filename="../src/ui/BannerVm.cpp" line="34"/>
         <source>%n track(s) could not be played and were skipped.</source>
         <translation>
             <numerusform>%n трек не удалось воспроизвести, он пропущен.</numerusform>
@@ -1663,37 +1834,42 @@
         <translation>Поделиться</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="34"/>
+        <location filename="../src/ui/BannerVm.cpp" line="27"/>
+        <source>Lyrics</source>
+        <translation>Текст песни</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/BannerVm.cpp" line="36"/>
         <source>The selected directory is not empty.</source>
         <translation>Выбранная папка не пуста.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="36"/>
+        <location filename="../src/ui/BannerVm.cpp" line="38"/>
         <source>This folder does not exist any more.</source>
         <translation>Этой папки больше нет.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="38"/>
+        <location filename="../src/ui/BannerVm.cpp" line="40"/>
         <source>This library was created by a newer version of Semplice. Please update the app.</source>
         <translation>Эта библиотека создана более новой версией Semplice. Обновите приложение.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="40"/>
+        <location filename="../src/ui/BannerVm.cpp" line="42"/>
         <source>The library could not be opened. Error %1</source>
         <translation>Не удалось открыть библиотеку. Ошибка %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="42"/>
+        <location filename="../src/ui/BannerVm.cpp" line="44"/>
         <source>An operation that was interrupted last time has been completed.</source>
         <translation>Операция, прерванная в прошлый раз, была завершена.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="44"/>
+        <location filename="../src/ui/BannerVm.cpp" line="46"/>
         <source>This item could not be played.</source>
         <translation>Этот элемент не удалось воспроизвести.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="46"/>
+        <location filename="../src/ui/BannerVm.cpp" line="48"/>
         <source>%n new file(s) were found and added to a new playlist.</source>
         <translation>
             <numerusform>Найден %n новый файл, он добавлен в новый плейлист.</numerusform>
@@ -1702,12 +1878,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="46"/>
+        <location filename="../src/ui/BannerVm.cpp" line="48"/>
         <source>The library is up to date.</source>
         <translation>Библиотека актуальна.</translation>
     </message>
+    <message>
+        <location filename="../src/ui/BannerVm.cpp" line="50"/>
+        <source>The timed lyrics were saved into the file.</source>
+        <translation>Синхронизированный текст сохранён в файл.</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/BannerVm.cpp" line="52"/>
+        <source>The lyrics could not be saved. Error %1</source>
+        <translation>Не удалось сохранить текст. Ошибка %1</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="48"/>
+        <location filename="../src/ui/BannerVm.cpp" line="54"/>
         <source>%n track(s) were added from the shared file.</source>
         <translation>
             <numerusform>Из файла добавлен %n трек.</numerusform>
@@ -1715,53 +1901,84 @@
             <numerusform>Из файла добавлено %n треков.</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <location filename="../src/ui/BannerVm.cpp" line="56"/>
+        <source>Lyric timing was added to %n track(s) you already had.</source>
+        <translation>
+            <numerusform>Разметка текста добавлена в %n трек, который у вас уже был.</numerusform>
+            <numerusform>Разметка текста добавлена в %n трека, которые у вас уже были.</numerusform>
+            <numerusform>Разметка текста добавлена в %n треков, которые у вас уже были.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ui/BannerVm.cpp" line="58"/>
+        <source>Lyric timing could not be added to %n track(s). Import the file again to retry.</source>
+        <translation>
+            <numerusform>Не удалось добавить разметку в %n трек. Импортируйте файл ещё раз.</numerusform>
+            <numerusform>Не удалось добавить разметку в %n трека. Импортируйте файл ещё раз.</numerusform>
+            <numerusform>Не удалось добавить разметку в %n треков. Импортируйте файл ещё раз.</numerusform>
+        </translation>
+    </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="50"/>
+        <location filename="../src/ui/BannerVm.cpp" line="60"/>
+        <source>Added from the shared file, using songs you already had.</source>
+        <translation>Добавлено из файла: использованы песни, которые у вас уже были.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Lyric timing could not be added to %n track(s). If one of them is playing, skip to another track and import the file again.</source>
+        <translation type="vanished">
+            <numerusform>Не удалось добавить разметку в %n трек. Если он сейчас играет, переключитесь на другой и импортируйте файл ещё раз.</numerusform>
+            <numerusform>Не удалось добавить разметку в %n трека. Если один из них сейчас играет, переключитесь на другой и импортируйте файл ещё раз.</numerusform>
+            <numerusform>Не удалось добавить разметку в %n треков. Если один из них сейчас играет, переключитесь на другой и импортируйте файл ещё раз.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/ui/BannerVm.cpp" line="62"/>
         <source>Everything in this file is already in your library.</source>
         <translation>Всё из этого файла уже есть в вашей библиотеке.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="52"/>
+        <location filename="../src/ui/BannerVm.cpp" line="64"/>
         <source>The file was saved.</source>
         <translation>Файл сохранён.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="54"/>
+        <location filename="../src/ui/BannerVm.cpp" line="66"/>
         <source>The file could not be created. Error %1</source>
         <translation>Не удалось создать файл. Ошибка %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="56"/>
+        <location filename="../src/ui/BannerVm.cpp" line="68"/>
         <source>This file could not be imported. It may be damaged or made by a newer version. Error %1</source>
         <translation>Не удалось импортировать этот файл. Он может быть повреждён или создан более новой версией. Ошибка %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="58"/>
+        <location filename="../src/ui/BannerVm.cpp" line="70"/>
         <source>Many files are missing, so nothing was removed. Is the drive connected?</source>
         <translation>Многие файлы отсутствуют, поэтому ничего не удалено. Диск подключён?</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="60"/>
+        <location filename="../src/ui/BannerVm.cpp" line="72"/>
         <source>Unable to add the artist/album/playlist. It already exists.</source>
         <translation>Не удалось добавить исполнителя, альбом или плейлист: он уже существует.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="62"/>
+        <location filename="../src/ui/BannerVm.cpp" line="74"/>
         <source>This operation is not possible: the track exists nowhere else.</source>
         <translation>Это действие невозможно: трека больше нигде нет.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="64"/>
+        <location filename="../src/ui/BannerVm.cpp" line="76"/>
         <source>Something went wrong when you tried to edit this artist/playlist/album. Most likely, some fields are filled in incorrectly or not filled in at all.</source>
         <translation>Что-то пошло не так при изменении исполнителя, плейлиста или альбома. Скорее всего, некоторые поля заполнены неверно или не заполнены.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="65"/>
+        <location filename="../src/ui/BannerVm.cpp" line="77"/>
         <source>Something went wrong.</source>
         <translation>Что-то пошло не так.</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="26"/>
+        <location filename="../src/ui/BannerVm.cpp" line="28"/>
         <source>Error %1</source>
         <translation>Ошибка %1</translation>
     </message>
@@ -1948,35 +2165,35 @@
         <translation type="vanished">Фото артиста</translation>
     </message>
     <message>
-        <location filename="../src/ui/ShareVm.cpp" line="200"/>
-        <location filename="../src/ui/ShareVm.cpp" line="321"/>
+        <location filename="../src/ui/ShareVm.cpp" line="210"/>
+        <location filename="../src/ui/ShareVm.cpp" line="337"/>
         <source>Hidden Artist</source>
         <translation>Скрытый артист</translation>
     </message>
     <message>
-        <location filename="../src/ui/ShareVm.cpp" line="200"/>
-        <location filename="../src/ui/ShareVm.cpp" line="321"/>
+        <location filename="../src/ui/ShareVm.cpp" line="210"/>
+        <location filename="../src/ui/ShareVm.cpp" line="337"/>
         <source>Artist</source>
         <translation>Артист</translation>
     </message>
     <message>
-        <location filename="../src/ui/ShareVm.cpp" line="208"/>
         <location filename="../src/ui/ShareVm.cpp" line="218"/>
+        <location filename="../src/ui/ShareVm.cpp" line="228"/>
         <source>Main Artists</source>
         <translation>Основные артисты</translation>
     </message>
     <message>
-        <location filename="../src/ui/ShareVm.cpp" line="214"/>
+        <location filename="../src/ui/ShareVm.cpp" line="224"/>
         <source>Related Artists</source>
         <translation>Связанные артисты</translation>
     </message>
     <message>
-        <location filename="../src/ui/ShareVm.cpp" line="224"/>
+        <location filename="../src/ui/ShareVm.cpp" line="234"/>
         <source>Discography</source>
         <translation>Дискография</translation>
     </message>
     <message>
-        <location filename="../src/ui/ShareVm.cpp" line="252"/>
+        <location filename="../src/ui/ShareVm.cpp" line="263"/>
         <source>Playlist</source>
         <translation>Плейлист</translation>
     </message>

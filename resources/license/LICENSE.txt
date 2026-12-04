@@ -1,6 +1,6 @@
 SEMPLICE - LICENSE AND USER AGREEMENT
 
-Version 1.0
+Version 1.1
 
 Please read this agreement before you use Semplice ("the Program"). By pressing "Accept" in the Program, or by installing, copying or using it, you agree to these terms. If you do not agree, press "Exit app" and do not use the Program.
 
@@ -9,7 +9,7 @@ The author of the Program is DonEb14n ("the Author"). The Program's page is http
 
 1. WHAT SEMPLICE IS
 
-Semplice is an offline music player with a managed library. You give it music files; it copies them into a library folder that it organises (artists, albums, playlists), keeps a database of what is there, and plays it. The Program works entirely on your computer. It has no accounts, no advertising and no connection to the internet.
+Semplice is an offline music player with a managed library. You give it music files; it copies them into a library folder that it organises (artists, albums, playlists), keeps a database of what is there, and plays it. The Program works entirely on your computer. It has no accounts, no advertising and no connection to the internet of its own (see section 5 about the optional Discord status).
 
 
 2. THE LICENSE
@@ -43,7 +43,7 @@ The Program can pack a playlist, an album or an artist's discography, including 
 
 5. PRIVACY
 
-The Program does not collect, send or store any personal data outside your computer. The name you may enter in the Settings, your settings and your library stay on your computer. The Program writes a log file with technical information into the Program's data folder; it is never sent anywhere, and you can open and delete it ("Logs folder" in the Settings). If you choose to send a log to the Author, you decide what you send.
+The Program does not collect, send or store any personal data outside your computer, and it opens no connections to the internet. One thing is your choice: if you switch on "Discord status" in the Settings (it is off until you do), the Program gives the title, artists, album and playing time of the current track to the Discord application running on your computer, and Discord shows them to others under its own terms and privacy policy. The name you may enter in the Settings, your settings and your library stay on your computer. The Program writes a log file with technical information into the Program's data folder; it is never sent anywhere, and you can open and delete it ("Logs folder" in the Settings). If you choose to send a log to the Author, you decide what you send.
 
 
 6. NO WARRANTY

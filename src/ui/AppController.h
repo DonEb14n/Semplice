@@ -4,6 +4,7 @@
 #include "core/browse/UiState.h"
 #include "core/playback/LibraryPlayback.h"
 #include "core/playback/PlaybackService.h"
+#include "platform/DiscordPresence.h"
 #include "platform/QtAudioBackend.h"
 #include "platform/WinSmtc.h"
 #include "platform/WinThumbBar.h"
@@ -11,6 +12,8 @@
 
 #include "ui/BannerVm.h"
 #include "ui/CardVms.h"
+#include "ui/CoverPalette.h"
+#include "ui/LyricsVm.h"
 #include "ui/EditorVm.h"
 #include "ui/PickerVm.h"
 #include "ui/SettingsVm.h"
@@ -60,6 +63,8 @@ class AppController : public QObject {
     Q_PROPERTY(QObject* playlistCard READ playlistCard CONSTANT FINAL)
     Q_PROPERTY(QObject* banners READ banners CONSTANT FINAL)
     Q_PROPERTY(QObject* share READ share CONSTANT FINAL)
+    Q_PROPERTY(QObject* palette READ palette CONSTANT FINAL)
+    Q_PROPERTY(QObject* lyrics READ lyrics CONSTANT FINAL)
     Q_PROPERTY(bool devDropping READ devDropping NOTIFY devDroppingChanged FINAL)  // testing: show the drop-zone look
     Q_PROPERTY(QString popup READ popup NOTIFY popupChanged FINAL)  // "", "search" or "queue"
 public:
@@ -88,6 +93,8 @@ public:
     QObject* playlistCard() { return &m_playlistCard; }
     QObject* banners() { return &m_banners; }
     QObject* share() { return &m_shareVm; }
+    QObject* palette() { return &m_palette; }
+    QObject* lyrics() { return &m_lyrics; }
     Q_INVOKABLE void importShareFile(const QUrl& file);   // a *.smpl package: added to the library, what is there already is skipped
     QString popup() const { return m_popup; }
     bool devDropping() const { return m_devDropping; }
@@ -214,6 +221,18 @@ private:
     ShareVm m_shareVm;
     QSet<int> m_shareTokens;   // the share jobs that are running (export and import)
     CoverImageProvider* m_coverProvider = new CoverImageProvider;
+    CoverPalette m_palette{m_coverProvider};   // the colours of the playing cover (full-screen player)
+    LyricsVm m_lyrics;
+    platform::DiscordPresence m_discord;
+    void updateDiscord();
+    void wireLyricsSync();
+    void saveLyricsOfPlayingFile(qint64 trackId, const QString& lrc);
+    qint64 m_importedTiming = 0;             // the track an import is giving its timing to while the player had it
+    struct AfterLyrics {   // what the player was doing when timed lyrics were saved
+        qint64 positionMs = 0;
+        bool playing = false;
+    } m_afterLyrics;
+    std::optional<RepeatMode> m_syncRepeat;  // the repeat mode from before tap-to-sync
 
     Startup m_startup = Loading;
     QString m_libraryPath;

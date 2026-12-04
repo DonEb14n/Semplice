@@ -130,6 +130,19 @@ public:
         m_player->stop();
         m_pendingSeek = -1;
     }
+    void unload()
+    {
+        m_timer->stop();
+        m_pendingSeek = -1;
+        if (m_device)
+            m_device->cancel();
+        m_player->stop();
+        m_player->setSource(QUrl());
+        m_device.reset();
+        m_path.clear();
+        m_released = false;
+        m_owner->setReleasedState(std::nullopt);
+    }
     void seek(qint64 ms)
     {
         if (m_skipSeek) {
@@ -314,6 +327,12 @@ void QtAudioBackend::stop()
 {
     m_seekTarget = -1;
     QMetaObject::invokeMethod(m_engine, [e = m_engine] { e->stop(); }, Qt::QueuedConnection);
+}
+
+void QtAudioBackend::unload()
+{
+    setSharedPath({});
+    QMetaObject::invokeMethod(m_engine, [e = m_engine] { e->unload(); }, Qt::BlockingQueuedConnection);
 }
 
 void QtAudioBackend::seek(qint64 positionMs)

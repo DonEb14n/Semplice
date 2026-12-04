@@ -13,6 +13,7 @@ Panel {
     titleLine: false
     property bool collapsed: false      // the controls and the progress bar are in the hotbar, the queue gets the room
     signal toggleRequested
+    signal fullScreenRequested
     // how much lower the panel is when collapsed: the controls, the progress bar and the gap between them
     readonly property real foldedSaving: controls.height + progress.height + Theme.space1
     // while a popup (queue, search) is open its rows may lie over the title and the artists: those links do not react then
@@ -36,7 +37,7 @@ Panel {
             rightMargin: panel.pad
         }
         ElideText {
-            width: parent.width
+            width: parent.width - fullButton.width - Theme.space1
             visible: panel.player.hasTrack
             text: panel.player.headerText
             font.pixelSize: Theme.fontTitle
@@ -58,6 +59,17 @@ Panel {
             font.pixelSize: Theme.fontTitle
             font.weight: Font.Medium
         }
+    }
+
+    IconButton {
+        id: fullButton
+        anchors { right: parent.right; rightMargin: Theme.space2; top: parent.top; topMargin: Theme.space3 }
+        icon: "fullscreen"
+        tooltip: qsTr("Full screen")
+        iconSize: Theme.iconSmall
+        padding: Theme.space1
+        active: panel.player.hasTrack
+        onClicked: panel.fullScreenRequested()
     }
 
     // ---- bottom-up: controls, progress, title/artist; the cover takes what is left

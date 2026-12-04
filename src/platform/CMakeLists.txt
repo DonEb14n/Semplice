@@ -23,6 +23,8 @@ add_library(semplice_platform STATIC
     StartMenuShortcut.cpp
     FramelessAnimation.h
     FramelessAnimation.cpp
+    DiscordPresence.h
+    DiscordPresence.cpp
 )
 target_include_directories(semplice_platform PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..)
 target_link_libraries(semplice_platform PUBLIC Qt6::Core Qt6::Gui Qt6::Network Qt6::Multimedia semplice_core)

@@ -1,4 +1,5 @@
 #include "core/tags/TagService.h"
+#include "core/tags/Lyrics.h"
 
 #include "core/storage/OwnFiles.h"
 #include "core/util/Logger.h"
@@ -14,6 +15,7 @@
 #include <asffile.h>
 #include <asfpicture.h>
 #include <asftag.h>
+#include <fileref.h>
 #include <attachedpictureframe.h>
 #include <flacfile.h>
 #include <flacpicture.h>
@@ -27,6 +29,7 @@
 #include <mp4properties.h>
 #include <mp4tag.h>
 #include <mpegfile.h>
+#include <synchronizedlyricsframe.h>
 #include <textidentificationframe.h>
 #include <tdebuglistener.h>
 #include <tfilestream.h>
@@ -446,6 +449,15 @@ void setList(TL::PropertyMap& map, const char* key, const QStringList& values)
 
 void applyProperties(TL::PropertyMap& map, const TagWrite& w)
 {
+    if (w.lyrics) {
+        TL::StringList old;
+        for (const auto& [key, values] : map)
+            if (key.startsWith("LYRICS") || key == "SYNCEDLYRICS" || key.startsWith("UNSYNCED"))
+                old.append(key);
+        for (const auto& key : old)
+            map.erase(key);
+        map.replace("LYRICS", TL::StringList(t(*w.lyrics)));
+    }
     setList(map, "TITLE", {w.title});
     setList(map, "ARTIST", w.artists);
     if (w.album)
@@ -516,6 +528,8 @@ Result<void> writeMp3(const QString& copy, const TagWrite& w)
     if (!f.isValid() || f.readOnly())
         return Error::make(ErrorCode::TagWriteFailed, QStringLiteral("cannot open the copy for writing"));
     TL::ID3v2::Tag* tag = f.ID3v2Tag(true);
+    if (w.lyrics)
+        tag->removeFrames("SYLT");   // old timing would win over the new one
     TL::PropertyMap map = f.properties();  // includes values that only exist in ID3v1
     applyProperties(map, w);
     tag->setProperties(map);
@@ -636,6 +650,73 @@ Result<void> writeWma(const QString& copy, const TagWrite& original)
 }  // namespace
 
 // ---------------------------------------------------------------------------------------------------------
+
+// ---- lyrics (see Lyrics.h)
+
+namespace {
+
+Lyrics synchronisedFrame(TL::ID3v2::Tag* tag)
+{
+    Lyrics out;
+    if (!tag)
+        return out;
+    for (auto* frame : tag->frameList("SYLT")) {
+        auto* sylt = dynamic_cast<TL::ID3v2::SynchronizedLyricsFrame*>(frame);
+        if (!sylt || sylt->timestampFormat() != TL::ID3v2::SynchronizedLyricsFrame::AbsoluteMilliseconds)
+            continue;
+        if (sylt->type() != TL::ID3v2::SynchronizedLyricsFrame::Lyrics && sylt->type() != TL::ID3v2::SynchronizedLyricsFrame::Other
+            && sylt->type() != TL::ID3v2::SynchronizedLyricsFrame::TextTranscription)
+            continue;
+        for (const auto& entry : sylt->synchedText())
+            out.lines.append({static_cast<qint64>(entry.time), QString::fromUtf8(entry.text.toCString(true)).trimmed()});
+        if (!out.lines.isEmpty()) {
+            out.synced = true;
+            return out;
+        }
+    }
+    return out;
+}
+
+}  // namespace
+
+Lyrics readLyrics(const QString& absolutePath)
+{
+    if (!QFileInfo(absolutePath).isFile())
+        return {};
+    const TlPath p(absolutePath);
+    TL::FileStream stream(p.name(), true);  // read-only: the file may be playing
+    if (!stream.isOpen())
+        return {};
+    TL::PropertyMap properties;
+    const QString suffix = QFileInfo(absolutePath).suffix().toLower();
+    if (suffix == QLatin1String("mp3")) {
+        TL::MPEG::File f(&stream, false);
+        if (!f.isValid())
+            return {};
+        if (Lyrics l = synchronisedFrame(f.ID3v2Tag(false)); !l.isEmpty())
+            return l;
+        properties = f.properties();
+    } else {
+        TL::FileRef ref(&stream, false);
+        if (ref.isNull())
+            return {};
+        properties = ref.file()->properties();
+    }
+    for (const char* key : {"SYNCEDLYRICS", "LYRICS", "UNSYNCEDLYRICS", "UNSYNCED LYRICS"}) {
+        const auto it = properties.find(key);
+        if (it != properties.end() && !it->second.isEmpty()) {
+            const Lyrics l = parseLyrics(QString::fromUtf8(it->second.front().toCString(true)));
+            if (!l.isEmpty())
+                return l;
+        }
+    }
+    // a lyrics frame with a description is listed as "LYRICS:<description>"
+    for (const auto& [key, values] : properties) {
+        if (key.startsWith("LYRICS:") && !values.isEmpty())
+            return parseLyrics(QString::fromUtf8(values.front().toCString(true)));
+    }
+    return {};
+}
 
 TagService::TagService(IAtomicReplace& replace, IFileReleaser* releaser) : m_replace(replace), m_releaser(releaser)
 {

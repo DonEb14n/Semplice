@@ -294,6 +294,39 @@ QList<QueueTrack> PlayQueue::playedBefore(int count) const
     return out;
 }
 
+QList<QueueTrack> PlayQueue::previousTracks(int count) const
+{
+    QList<QueueTrack> out;
+    if (m_group < 0 || m_ghost)
+        return playedBefore(count);
+    // walk back the way goPrevious() does: through the history, then down the order of the group it ends in
+    int g = m_group;
+    int pos = m_groups.at(g).pos;
+    for (int i = static_cast<int>(m_history.size()) - 1; i >= 0 && out.size() < count; --i) {
+        for (int gi = 0; gi < m_groups.size(); ++gi) {
+            const GroupState& gs = m_groups.at(gi);
+            if (gs.uid == m_history.at(i).uid && m_history.at(i).index < gs.group.tracks.size()) {
+                out.append(gs.group.tracks.at(m_history.at(i).index));
+                g = gi;
+                pos = static_cast<int>(gs.order.indexOf(m_history.at(i).index));
+            }
+        }
+    }
+    while (out.size() < count) {
+        if (pos > 0) {
+            --pos;
+        } else if (g > 0) {
+            --g;
+            pos = static_cast<int>(m_groups.at(g).order.size()) - 1;
+        } else {
+            break;
+        }
+        if (pos >= 0 && pos < m_groups.at(g).order.size())
+            out.append(m_groups.at(g).group.tracks.at(m_groups.at(g).order.at(pos)));
+    }
+    return out;
+}
+
 QList<QueueTrack> PlayQueue::currentGroupInOrder() const
 {
     QList<QueueTrack> out;

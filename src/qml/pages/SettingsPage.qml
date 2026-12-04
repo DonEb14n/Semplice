@@ -259,6 +259,24 @@ Item {
                 PillButton { text: qsTr("Open"); onClicked: page.st.openLogs() }
             }
 
+            SectionTitle { text: qsTr("Integrations") }
+            SettingRow {
+                label: qsTr("Discord status")
+                note: page.app.settingsVm.discordAvailable ? "" : qsTr("Not set up in this version")
+                PillButton {
+                    text: page.app.settingsVm.discordEnabled ? qsTr("On") : qsTr("Off")
+                    active: page.app.settingsVm.discordAvailable
+                    onClicked: page.app.settingsVm.discordEnabled = !page.app.settingsVm.discordEnabled
+                }
+            }
+            Text {
+                width: parent.width
+                text: qsTr("When on, the title and artist of the playing track are given to the Discord app on this computer, which shows them to others.")
+                wrapMode: Text.WordWrap
+                color: Theme.textSecondary
+                font.pixelSize: Theme.fontCaption
+            }
+
             SectionTitle { text: qsTr("About") }
             SettingRow {
                 label: qsTr("GitHub")

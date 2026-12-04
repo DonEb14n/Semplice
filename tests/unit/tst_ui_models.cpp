@@ -1,6 +1,8 @@
 #include "PlaybackFakes.h"
 
 #include "core/services/SettingsService.h"
+#include "ui/CoverPalette.h"
+#include "ui/LyricsVm.h"
 #include "ui/BannerVm.h"
 #include "ui/LibraryListModel.h"
 #include "ui/LibraryVm.h"
@@ -9,6 +11,7 @@
 #include "ui/QueueVm.h"
 #include "ui/SettingsVm.h"
 #include "ui/SearchVm.h"
+#include "ui/ShareVm.h"
 
 #include <QSignalSpy>
 #include <QtTest>
@@ -31,6 +34,134 @@ class TstUiModels : public QObject {
     Q_OBJECT
 
 private slots:
+    void ownedSongsStayInANewPlaylistAndAlbum()
+    {
+        ShareTrackNode fresh;
+        fresh.title = QStringLiteral("new");
+        ShareTrackNode owned;
+        owned.title = QStringLiteral("owned");
+        owned.existing = true;
+        ShareAlbumNode album;
+        album.title = QStringLiteral("Record");
+        album.tracks = {fresh, owned};
+        SharePlaylistNode mix;
+        mix.name = QStringLiteral("Mix");
+        mix.tracks = {owned};                        // nothing new in it, the list itself is
+        ShareTree tree;
+        tree.importing = true;
+        tree.albums = {album};
+        tree.playlists = {mix};
+        ShareVm page(nullptr, QStringLiteral("en"));
+        QSignalSpy wanted(&page, &ShareVm::importRequested);
+        page.openFile(QUrl::fromLocalFile(QStringLiteral("C:/nowhere/a.smpl")));
+        page.setTree(tree);
+        page.importNow();
+        QCOMPARE(wanted.count(), 1);
+        const ImportSelection pick = wanted.first().at(1).value<ImportSelection>();
+        QVERIFY(pick.keys.contains(QStringLiteral("track:0:0")));
+        QVERIFY(pick.keys.contains(QStringLiteral("track:0:1")));
+        QVERIFY(pick.keys.contains(QStringLiteral("ptrack:0:0")));
+    }
+
+    void aTrackThatOnlyGetsTimingCanBeImported()
+    {
+        ShareTree tree;
+        tree.importing = true;
+        ShareAlbumNode album;
+        album.title = QStringLiteral("Words");
+        album.existing = true;
+        ShareTrackNode timed;
+        timed.title = QStringLiteral("a");
+        timed.existing = true;
+        timed.addsTiming = true;
+        ShareTrackNode owned;
+        owned.title = QStringLiteral("b");
+        owned.existing = true;
+        album.tracks = {timed, owned};
+        tree.albums = {album};
+        ShareVm page(nullptr, QStringLiteral("en"));
+        QSignalSpy wanted(&page, &ShareVm::importRequested);
+        page.openFile(QUrl::fromLocalFile(QStringLiteral("C:/nowhere/a.smpl")));
+        page.setTree(tree);
+        QVERIFY(page.canGo());                       // everything is owned, yet there is something to take
+        page.importNow();
+        QCOMPARE(wanted.count(), 1);
+        const ImportSelection pick = wanted.first().at(1).value<ImportSelection>();
+        QCOMPARE(pick.keys, (QSet<QString>{QStringLiteral("timing:track:0:0")}));
+        page.finished();
+        int card = 0;
+        while (page.data(page.index(card, 0), ShareVm::TitleRole).toString() != QStringLiteral("Words"))
+            ++card;
+        const int node = page.data(page.index(card, 0), ShareVm::NodeIndexRole).toInt();
+        page.toggle(node);                           // the album card unticked: nothing is left
+        QVERIFY(!page.canGo());
+        page.toggle(node);
+        QVERIFY(page.canGo());
+    }
+
+    void tappingGivesEveryLineItsTimeAndAsksToSaveIt()
+    {
+        LyricsVm words;
+        words.setTrack(QStringLiteral("C:/nowhere/a.mp3"), 7);
+        words.setLyrics(parseLyrics(QStringLiteral("first\x0A\x0Asecond")));
+        QVERIFY(words.canSync());
+        QSignalSpy started(&words, &LyricsVm::syncStarted);
+        QSignalSpy ended(&words, &LyricsVm::syncEnded);
+        QSignalSpy save(&words, &LyricsVm::saveRequested);
+        words.startSync();
+        QCOMPARE(started.count(), 1);
+        QCOMPARE(words.lines(), (QStringList{QStringLiteral("first"), QStringLiteral("second")}));  // pauses are not tapped
+        QCOMPARE(words.currentLine(), -1);   // nothing is bright before the first line begins
+        words.setPosition(1000);
+        words.mark();
+        QCOMPARE(words.currentLine(), 0);    // the tap lights the line that begins now, as in playback
+        QVERIFY(!words.canSave());
+        words.setPosition(500);       // the track started over: nothing is marked before the line above
+        words.mark();
+        QCOMPARE(words.marked(), 1);
+        words.setPosition(2500);
+        words.mark();
+        QCOMPARE(words.marked(), 2);
+        QVERIFY(words.canSave());
+        words.undoMark();
+        QCOMPARE(words.marked(), 1);
+        words.setPosition(3000);
+        words.mark();
+        words.saveSync();
+        QCOMPARE(save.count(), 1);
+        QCOMPARE(save.first().at(0).toLongLong(), qint64(7));
+        const QString lrc = save.first().at(1).toString();
+        words.saved(7, lrc, false);   // could not be written: the marks stay
+        QVERIFY(words.syncing() && words.canSave());
+        QVERIFY(words.saveFailed());
+        words.saveSync();
+        words.saved(7, lrc, true);
+        QVERIFY(!words.syncing());
+        QVERIFY(words.synced());
+        QCOMPARE(words.timeOf(1), qint64(3000));
+        QCOMPARE(ended.count(), 1);
+    }
+
+    void thePaletteOfACoverIsThreeDarkColoursOfIt()
+    {
+        QImage picture(40, 40, QImage::Format_RGB32);
+        picture.fill(QColor(220, 30, 30));                         // red, with a blue half
+        for (int y = 0; y < 40; ++y)
+            for (int x = 20; x < 40; ++x)
+                picture.setPixelColor(x, y, QColor(20, 40, 210));
+        const QStringList colors = CoverPalette::paletteOf(picture);
+        QCOMPARE(colors.size(), 3);
+        bool red = false, blue = false;
+        for (const QString& name : colors) {
+            const QColor c(name);
+            QVERIFY(c.valueF() <= 0.8f);                           // dark enough to lie behind the player
+            red = red || (c.red() > 2 * c.blue());
+            blue = blue || (c.blue() > 2 * c.red());
+        }
+        QVERIFY(red && blue);
+        QCOMPARE(CoverPalette::paletteOf(QImage()).size(), 3);     // no picture: neutral greys
+    }
+
     void initTestCase() { qRegisterMetaType<semplice::PlayState>("semplice::PlayState"); }
 
     // ================================================================ list model

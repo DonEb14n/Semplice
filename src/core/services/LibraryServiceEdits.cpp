@@ -108,6 +108,22 @@ Result<void> LibraryService::writeTagsOf(TrackId id, bool newFile)
     return {};
 }
 
+Result<void> LibraryService::setLyrics(TrackId id, const QString& lyrics)
+{
+    if (!m_env.tags)
+        return Error::make(ErrorCode::NotAllowed, QStringLiteral("no tag service"));
+    SEMPLICE_ASSIGN(track, m_tracks.get(id));
+    if (!track)
+        return Error::make(ErrorCode::NotFound, QStringLiteral("track"));
+    SEMPLICE_ASSIGN(write, buildTagWrite(id));
+    write.lyrics = lyrics;
+    const QString path = absolute(track->filePath);
+    SEMPLICE_TRY(m_env.tags->write(path, write));
+    const QFileInfo info(path);
+    SEMPLICE_TRY(m_tracks.setFileInfo(id, info.size(), info.lastModified().toMSecsSinceEpoch(), nowMs()));
+    return m_tracks.setTagsDirty(id, false);
+}
+
 Result<QList<TrackId>> LibraryService::syncDirtyTags(const JobContext& job, QSet<qint64>* giveUp)
 {
     QList<TrackId> failed;

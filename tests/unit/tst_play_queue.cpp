@@ -75,6 +75,29 @@ private slots:
         QCOMPARE(q.currentOrigin().kind, OriginKind::Recommendations);
     }
 
+    void anAlbumBegunInTheMiddleShowsItsEarlierTracksAsPrevious()
+    {
+        auto ids = [](const QList<QueueTrack>& list) {
+            QList<qint64> out;
+            for (const QueueTrack& t : list)
+                out << t.track.value;
+            return out;
+        };
+        PlayQueue q;
+        QVERIFY(q.start(requestOf({makeGroup(OriginKind::Album, 1, 1, 6)}, 0, 3), false, RepeatMode::Off));
+        QCOMPARE(cur(q), qint64(4));
+        QCOMPARE(ids(q.previousTracks(2)), (QList<qint64>{3, 2}));
+        QVERIFY(q.goPrevious());                                    // and that is where "previous" goes
+        QCOMPARE(cur(q), qint64(3));
+        QCOMPARE(ids(q.previousTracks(2)), (QList<qint64>{2, 1}));
+
+        // after a jump the real history comes first, then the tracks before the place it leads back to
+        QVERIFY(q.jumpTo(0, 5));
+        QCOMPARE(ids(q.previousTracks(2)), (QList<qint64>{3, 2}));
+        QVERIFY(q.goPrevious());
+        QCOMPARE(cur(q), qint64(3));
+    }
+
     void startsAtTheRequestedTrackAndGroup()
     {
         PlayQueue q;

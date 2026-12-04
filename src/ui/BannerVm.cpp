@@ -23,6 +23,8 @@ QString BannerVm::titleFor(const Banner& b)
         return tr("Error editing");
     if (b.key.startsWith(QLatin1String("share_")))
         return tr("Share");
+    if (b.key.startsWith(QLatin1String("lyrics_")))
+        return tr("Lyrics");
     return tr("Error %1").arg(b.detail.isEmpty() ? QStringLiteral("-1") : b.detail);  // the "Error -1" banner
 }
 
@@ -44,8 +46,18 @@ QString BannerVm::textFor(const Banner& b)
         return tr("This item could not be played.");
     if (b.key == QLatin1String("rescan_done"))
         return b.count > 0 ? tr("%n new file(s) were found and added to a new playlist.", nullptr, b.count) : tr("The library is up to date.");
+    if (b.key == QLatin1String("lyrics_saved"))
+        return tr("The timed lyrics were saved into the file.");
+    if (b.key == QLatin1String("lyrics_save_failed"))
+        return tr("The lyrics could not be saved. Error %1").arg(b.detail);
     if (b.key == QLatin1String("share_imported"))
         return tr("%n track(s) were added from the shared file.", nullptr, b.count);
+    if (b.key == QLatin1String("share_timing_added"))
+        return tr("Lyric timing was added to %n track(s) you already had.", nullptr, b.count);
+    if (b.key == QLatin1String("share_timing_failed"))
+        return tr("Lyric timing could not be added to %n track(s). Import the file again to retry.", nullptr, b.count);
+    if (b.key == QLatin1String("share_lists_added"))
+        return tr("Added from the shared file, using songs you already had.");
     if (b.key == QLatin1String("share_nothing_new"))
         return tr("Everything in this file is already in your library.");
     if (b.key == QLatin1String("share_exported"))

@@ -235,12 +235,11 @@ int runApplication(QGuiApplication& app)
     settings.writeMissingDefaults();
     const QString language = settings.language();
     QTranslator translator;
-    if (language != QLatin1String("en")) {
-        if (translator.load(QStringLiteral(":/i18n/app_%1.qm").arg(language)))
-            app.installTranslator(&translator);
-        else
-            SLOG_WARN(QStringLiteral("No translation found for %1").arg(language));
-    }
+    // English too: its file holds the plural forms ("1 track", "2 tracks")
+    if (translator.load(QStringLiteral(":/i18n/app_%1.qm").arg(language)))
+        app.installTranslator(&translator);
+    else
+        SLOG_WARN(QStringLiteral("No translation found for %1").arg(language));
     setupFonts(language);
 
     // 4. View-models and QML.

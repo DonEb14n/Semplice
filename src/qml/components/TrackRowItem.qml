@@ -10,6 +10,7 @@ Item {
     property var editor: null          // app.trackEditor: the row turns into an editor while it edits this track
     readonly property bool editing: editor !== null && editor.entity === "track" && editor.id === row.trackId
     property bool selected: false
+    readonly property bool current: app.player.trackId > 0 && app.player.trackId === row.trackId
     readonly property alias hovered: hover.hovered
     signal playRequested
     signal menuRequested(Item anchorItem)
@@ -23,19 +24,25 @@ Item {
         anchors.leftMargin: Theme.space2
         anchors.rightMargin: Theme.space2
         radius: Theme.radiusControl
-        color: root.hovered ? Theme.highlight : "transparent"
-        border.width: root.hovered ? 1 : 0
+        color: root.hovered || root.current ? Theme.highlight : "transparent"
+        border.width: root.hovered || root.current ? 1 : 0
         border.color: Theme.border
     }
 
     Text {
         id: number
+        visible: !root.current   // the playing row shows the moving bars instead of its number
         x: Theme.space4
         width: Theme.px(24)
         anchors.verticalCenter: parent.verticalCenter
         text: root.row.position
         color: Theme.text
         font.pixelSize: Theme.fontBody
+    }
+    NowPlayingBars {
+        visible: root.current
+        running: root.app.player.playing
+        anchors { left: number.left; verticalCenter: parent.verticalCenter }
     }
     Avatar {
         id: cover

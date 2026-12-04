@@ -36,7 +36,7 @@ public:
     bool importing() const { return m_tree.importing; }
     // the rows: headings and cards (an artist, an album, a playlist); the tracks are part of their card (role `tracks`)
     enum Role { TypeRole = Qt::UserRole + 1, NodeIndexRole, TitleRole, LabelRole, SubtitleRole, CoverRole, AuthorsRole, GenresRole,
-                LanguagesRole, MoodsRole, DateTextRole, CheckedRole, ExpandedRole, MainRole, HiddenRole, ExistingRole, TracksRole };
+                LanguagesRole, MoodsRole, DateTextRole, CheckedRole, ExpandedRole, MainRole, HiddenRole, ExistingRole, AddsTimingRole, SkippedRole, TracksRole };
     int rowCount(const QModelIndex& parent = {}) const override { return parent.isValid() ? 0 : static_cast<int>(m_rows.size()); }
     QVariant data(const QModelIndex& index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
@@ -87,6 +87,10 @@ private:
         bool main = false;
         bool hidden = false;      // an artist: status in the library
         bool existing = false;    // import: the library has it already
+        bool skipped = false;     // import: a card the library has as it is (an album of that name, the very same playlist)
+        bool linked = false;      // import: an owned track of a list that is new: it goes into that list
+        bool takes() const { return !existing || linked || addsTiming; }   // a track row: ticking it does something
+        bool addsTiming = false;  // import: a track (or a card with a track) whose library copy gets timed lyrics from the file
     };
     void addTags(Node& node, const QStringList& keys) const;
     QString coverUrl(const QString& path) const;

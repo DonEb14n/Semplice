@@ -32,6 +32,8 @@ qt_add_qml_module(semplice_qml
         components/TrackRowItem.qml
         components/TrackTableHeader.qml
         components/LayoutBoard.qml
+        components/NowPlayingBars.qml
+        panels/FullPlayer.qml
         components/TrackMenuHost.qml
         components/TrackRowEditor.qml
         components/ArtistLinks.qml

@@ -47,6 +47,9 @@ public:
     // ---- views for the queue panels
     QList<QueueTrack> upNext(int count) const;     // following tracks, then following groups
     QList<QueueTrack> playedBefore(int count) const;  // most recent first, from the real history
+    // what "previous" leads to, nearest first (what the side panel shows above the current track): the played history, and where
+    // that ends, the tracks that stand before in the order - an album begun in the middle has its earlier tracks above
+    QList<QueueTrack> previousTracks(int count) const;
     QList<QueueTrack> currentGroupInOrder() const; // the whole current group in play order (hotbar popup)
     QList<int> currentGroupOrder() const;          // the same as indexes into the group (for playAt)
 

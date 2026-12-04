@@ -1,6 +1,7 @@
 #include "SessionFixture.h"
 
 #include "core/share/SmplFile.h"
+#include "core/tags/Lyrics.h"
 
 using namespace semplice;
 using namespace semplice::testing;
@@ -247,6 +248,152 @@ private slots:
         QVERIFY(to.session->share().importFrom(file).ok());     // taken as it is
         auto artist = ArtistRepo(to.session->database()).findByName(QStringLiteral("The Band"));
         QVERIFY(artist.value()->userHidden);
+    }
+
+    void timedLyricsAreWrittenIntoTheLibraryFile()
+    {
+        SessionFixture fx;
+        QVERIFY(fx.create());
+        QVERIFY(importAlbum(fx, QStringLiteral("The Band"), QStringLiteral("Words"), 2, 300).isValid());
+        const TrackId track = fx.allTracks().first();
+        const auto r = fx.session->library().setLyrics(track, QStringLiteral("[00:01.00]hello\x0A"));
+        QVERIFY2(r.ok(), r.ok() ? "" : qPrintable(r.error().devMessage));
+        const Lyrics words = readLyrics(fx.abs(fx.trackRow(track).filePath));
+        QVERIFY(words.synced);
+        QCOMPARE(words.lines.first().text, QStringLiteral("hello"));
+        QCOMPARE(fx.verify(), QString());      // size and time in the database follow the rewritten file
+    }
+
+    void timedLyricsTravelInASharedFile()
+    {
+        SessionFixture from;
+        QVERIFY(from.create());
+        const AlbumId album = importAlbum(from, QStringLiteral("The Band"), QStringLiteral("Words"), 2, 300);
+        QVERIFY(album.isValid());
+        const TrackId timed = AlbumRepo(from.session->database()).tracks(album).value().first();
+        QVERIFY(from.session->library().setLyrics(timed, QStringLiteral("[00:01.00]hello\x0A[00:02.50]again\x0A")).ok());
+        auto tree = from.session->share().describe(ShareKind::Album, album.value);
+        QVERIFY(tree.ok());
+        QTemporaryDir out;
+        const QString file = out.filePath(QStringLiteral("words.smpl"));
+        QVERIFY(from.session->share().exportTo(file, everything(tree.value())).ok());   // nothing to switch on
+
+        SessionFixture to;
+        QVERIFY(to.create());
+        auto r = to.session->share().importFrom(file);
+        QVERIFY2(r.ok(), r.ok() ? "" : qPrintable(r.error().symbol() + r.error().devMessage));
+        int synced = 0;
+        for (const TrackId id : to.allTracks()) {
+            const Lyrics words = readLyrics(to.abs(to.trackRow(id).filePath));
+            if (!words.synced)
+                continue;
+            ++synced;
+            QCOMPARE(words.lines.size(), 2);
+            QCOMPARE(words.lines.at(1), (LyricLine{2500, QStringLiteral("again")}));
+        }
+        QCOMPARE(synced, 1);
+        QCOMPARE(to.verify(), QString());
+    }
+
+    void timingReachesATrackTheOtherLibraryAlreadyHas()
+    {
+        SessionFixture from;
+        QVERIFY(from.create());
+        const AlbumId album = importAlbum(from, QStringLiteral("The Band"), QStringLiteral("Words"), 2, 300);
+        auto tree = from.session->share().describe(ShareKind::Album, album.value);
+        QTemporaryDir out;
+        const QString untimed = out.filePath(QStringLiteral("before.smpl"));
+        QVERIFY(from.session->share().exportTo(untimed, everything(tree.value())).ok());
+        SessionFixture to;
+        QVERIFY(to.create());
+        QVERIFY(to.session->share().importFrom(untimed).ok());   // the other library got the album before it was timed
+
+        const TrackId timed = AlbumRepo(from.session->database()).tracks(album).value().first();
+        QVERIFY(from.session->library().setLyrics(timed, QStringLiteral("[00:01.00]hello\x0A")).ok());
+        const QString file = out.filePath(QStringLiteral("after.smpl"));
+        QVERIFY(from.session->share().exportTo(file, everything(tree.value())).ok());
+
+        auto shown = to.session->share().describeFile(file);
+        QVERIFY(shown.ok());
+        const auto& rows = shown.value().albums.first().tracks;
+        QVERIFY(rows.at(0).existing && rows.at(0).addsTiming);
+        QVERIFY(rows.at(1).existing && !rows.at(1).addsTiming);
+
+        ImportSelection none;
+        none.all = false;
+        QCOMPARE(to.session->share().importFrom(file, {}, none).value().lyricsAdded, 0);   // unticked: left alone
+
+        ImportSelection pick;
+        pick.all = false;
+        pick.keys = {QStringLiteral("timing:track:0:0")};      // what the import page sends for that row
+        to.releaser.playing = true;                              // the player has the file: it is handed back, not written
+        auto held = to.session->share().importFrom(file, {}, pick);
+        QVERIFY(held.ok());
+        QCOMPARE(held.value().lyricsAdded, 0);
+        QCOMPARE(held.value().lyricsHeld.size(), 1);
+        QVERIFY(parseLyrics(held.value().lyricsHeld.first().second).synced);
+        to.releaser.playing = false;
+        auto r = to.session->share().importFrom(file, {}, pick);
+        QVERIFY2(r.ok(), r.ok() ? "" : qPrintable(r.error().symbol() + r.error().devMessage));
+        QCOMPARE(r.value().lyricsAdded, 1);
+        QCOMPARE(r.value().tracksAdded, 0);
+        QCOMPARE(to.count(QStringLiteral("track")), 2);
+        int synced = 0;
+        for (const TrackId id : to.allTracks())
+            synced += readLyrics(to.abs(to.trackRow(id).filePath)).synced ? 1 : 0;
+        QCOMPARE(synced, 1);
+        QCOMPARE(to.verify(), QString());
+
+        // timing the other library has is never replaced
+        QVERIFY(from.session->library().setLyrics(timed, QStringLiteral("[00:09.00]other\x0A")).ok());
+        QVERIFY(from.session->share().exportTo(file, everything(tree.value())).ok());
+        QCOMPARE(to.session->share().importFrom(file).value().lyricsAdded, 0);
+        QVERIFY(!to.session->share().describeFile(file).value().albums.first().tracks.at(0).addsTiming);
+    }
+
+    void ownedSongsGoIntoANewAlbumAndTheSameListIsNotCopied()
+    {
+        SessionFixture from;
+        QVERIFY(from.create());
+        const AlbumId album = importAlbum(from, QStringLiteral("The Band"), QStringLiteral("Record"), 2, 400);
+        auto ids = AlbumRepo(from.session->database()).tracks(album);
+        PlaylistDraft draft;
+        draft.name = QStringLiteral("Mix");
+        for (const TrackId id : ids.value()) {
+            TrackInput in;
+            in.existing = id;
+            draft.tracks.append(in);
+        }
+        auto made = from.session->library().createPlaylist(draft);
+        QVERIFY(made.ok());
+        QTemporaryDir out;
+        const QString mix = out.filePath(QStringLiteral("Mix.smpl"));
+        const QString record = out.filePath(QStringLiteral("Record.smpl"));
+        QVERIFY(from.session->share().exportTo(mix, everything(from.session->share().describe(ShareKind::Playlist, made.value().value).value())).ok());
+        QVERIFY(from.session->share().exportTo(record, everything(from.session->share().describe(ShareKind::Album, album.value).value())).ok());
+
+        SessionFixture to;
+        QVERIFY(to.create());
+        QVERIFY(to.session->share().importFrom(mix).ok());                    // the songs, as a playlist
+        QCOMPARE(to.count(QStringLiteral("track")), 2);
+        auto shown = to.session->share().describeFile(mix);
+        QVERIFY(shown.value().playlists.first().same);                        // nothing to do with this file now
+        auto record_ = to.session->share().importFrom(record);                // the album of songs that are all owned
+        QVERIFY2(record_.ok(), record_.ok() ? "" : qPrintable(record_.error().symbol() + record_.error().devMessage));
+        QCOMPARE(record_.value().albumsAdded, 1);
+        QCOMPARE(record_.value().tracksAdded, 0);
+        QCOMPARE(to.count(QStringLiteral("track")), 2);
+        auto added = AlbumRepo(to.session->database()).findByTitle(ArtistRepo(to.session->database()).findByName(QStringLiteral("The Band")).value()->id, QStringLiteral("Record"));
+        QVERIFY(added.value());
+        QCOMPARE(AlbumRepo(to.session->database()).tracks(added.value()->id).value().size(), 2);
+        QCOMPARE(to.verify(), QString());
+
+        // a list of the same name with other content is not "the same": it would be added as a copy
+        QVERIFY(from.session->library().removeTrackFromPlaylist(ids.value().first(), made.value()).ok());
+        QVERIFY(from.session->share().exportTo(mix, everything(from.session->share().describe(ShareKind::Playlist, made.value().value).value())).ok());
+        shown = to.session->share().describeFile(mix);
+        QVERIFY(shown.value().playlists.first().existing);
+        QVERIFY(!shown.value().playlists.first().same);
     }
 
     void aDamagedPackageChangesNothingInTheLibrary()

@@ -57,7 +57,7 @@ void QueueVm::rebuild()
             m_currentRow = static_cast<int>(m_indexes.indexOf(cur->index));
             m_current = resolve(q.group(cur->group).tracks.at(cur->index).track);
         }
-        const auto before = q.playedBefore(2);
+        const auto before = q.previousTracks(2);
         if (!before.isEmpty())
             m_previous = resolve(before.first().track);
         if (before.size() > 1)

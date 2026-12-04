@@ -208,7 +208,7 @@ Item {
                 id: cardComponent
                 Card {
                     height: cardColumn.implicitHeight + Theme.space3 * 2
-                    opacity: row.node.existing && row.node.type === 1 ? 0.55 : 1
+                    opacity: row.node.skipped && !row.node.addsTiming ? 0.55 : 1
                     Column {
                         id: cardColumn
                         x: Theme.space3
@@ -254,7 +254,9 @@ Item {
                         Text {
                             visible: page.importing && row.node.existing
                             width: parent.width
-                            text: row.node.type === 1 ? qsTr("Already in your library: it is skipped.") : qsTr("A playlist with this name exists: this one is added as a copy.")
+                            text: !row.node.skipped ? qsTr("A playlist with this name exists: this one is added as a copy.")
+                                  : row.node.addsTiming ? qsTr("Already in your library: only the lyric timing is added.")
+                                  : qsTr("Already in your library: it is skipped.")
                             color: Theme.textSecondary
                             font.pixelSize: Theme.fontCaption
                             wrapMode: Text.WordWrap
@@ -293,7 +295,8 @@ Item {
                                         required property var modelData
                                         width: trackColumn.width
                                         height: Theme.px(44)
-                                        opacity: modelData.existing ? 0.5 : 1
+                                        readonly property bool takes: modelData.takes
+                                        opacity: takes ? 1 : 0.5
                                         Text { x: Theme.space3; width: Theme.px(24); anchors.verticalCenter: parent.verticalCenter; text: trackRow.modelData.position; color: Theme.text; font.pixelSize: Theme.fontCaption }
                                         Avatar {
                                             id: tcover
@@ -307,7 +310,7 @@ Item {
                                         Column {
                                             anchors { left: tcover.right; leftMargin: Theme.space2; right: ttime.left; rightMargin: Theme.space2; verticalCenter: parent.verticalCenter }
                                             ElideText { width: parent.width; text: trackRow.modelData.title; font.weight: Font.Bold }
-                                            ElideText { width: parent.width; text: trackRow.modelData.subtitle; font.pixelSize: Theme.fontCaption; color: Theme.textSecondary }
+                                            ElideText { width: parent.width; text: trackRow.modelData.addsTiming ? qsTr("In your library: gets lyric timing") : trackRow.modelData.subtitle; font.pixelSize: Theme.fontCaption; color: Theme.textSecondary }
                                         }
                                         Text {
                                             id: ttime
@@ -320,8 +323,8 @@ Item {
                                             id: ttick
                                             anchors { right: parent.right; rightMargin: Theme.space3; verticalCenter: parent.verticalCenter }
                                             on: trackRow.modelData.checked
-                                            enabledTick: !trackRow.modelData.existing
-                                            onToggled: if (!trackRow.modelData.existing) page.share.toggle(trackRow.modelData.index)
+                                            enabledTick: trackRow.takes
+                                            onToggled: if (trackRow.takes) page.share.toggle(trackRow.modelData.index)
                                         }
                                     }
                                 }

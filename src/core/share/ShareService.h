@@ -6,7 +6,9 @@
 #include "core/util/Result.h"
 
 #include <QHash>
+#include <QJsonObject>
 #include <QList>
+#include <QPair>
 #include <QSet>
 #include <QString>
 
@@ -24,6 +26,7 @@ struct ShareTrackNode {
     qint64 durationMs = 0;
     QString cover;         // library-relative cover of the album the track is in (display only)
     bool existing = false; // import: the library has this track already
+    bool addsTiming = false; // import: ... and the file brings timed lyrics that the library's copy does not have
 };
 
 struct ShareAlbumNode {
@@ -45,6 +48,7 @@ struct SharePlaylistNode {
     QString name;
     QString cover;
     bool existing = false; // import: a playlist of that name exists (the new one is called "Name (2)")
+    bool same = false;     // import: ... and it has exactly these tracks already: it is skipped
     QList<ShareTrackNode> tracks;
 };
 
@@ -82,7 +86,8 @@ struct ShareSelection {
 };
 
 // What of a package is imported (describeFile numbers everything). Keys: "artist:<name>", "album:<i>", "track:<i>:<j>" (track j of
-// album i), "playlist:<i>", "ptrack:<i>:<j>". Absent = everything.
+// album i), "playlist:<i>", "ptrack:<i>:<j>"; "timing:" before a track key: give the timed lyrics to the library's copy of that
+// track. Absent = everything.
 struct ImportSelection {
     bool all = true;
     QSet<QString> keys;
@@ -97,7 +102,12 @@ struct ShareImportReport {
     int tracksSkipped = 0;       // already in the library (same audio)
     int playlistsAdded = 0;
     int artistsUpdated = 0;      // got a picture or tags they did not have
+    int lyricsAdded = 0;         // tracks the library had that got timed lyrics from the file
+    int lyricsFailed = 0;        // ... that could not be written
+    QList<QPair<TrackId, QString>> lyricsHeld;  // ... waiting for the player to let go of the file (track, LRC text)
 };
+
+class SmplReader;
 
 class ShareService {
 public:
@@ -112,6 +122,8 @@ public:
 
 private:
     QString absolute(const QString& relative) const;
+    Result<QString> timingFor(const SmplReader& reader, const QJsonObject& packed, const QString& libraryFile,
+                              const QString& temporary, const JobContext& job);
     QString artistNames(TrackId track);
 
     Database& m_db;

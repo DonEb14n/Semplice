@@ -39,6 +39,8 @@ QVariantList ShareVm::tracksOf(int nodeIndex) const
                                   {QStringLiteral("durationMs"), t.durationMs},
                                   {QStringLiteral("checked"), t.checked},
                                   {QStringLiteral("existing"), t.existing},
+                                  {QStringLiteral("addsTiming"), t.addsTiming},
+                                  {QStringLiteral("takes"), t.takes()},
                                   {QStringLiteral("position"), tracks.size() + 1}});
     }
     return tracks;
@@ -67,6 +69,8 @@ QVariant ShareVm::data(const QModelIndex& index, int role) const
     case MainRole: return n.main;
     case HiddenRole: return n.hidden;
     case ExistingRole: return n.existing;
+    case AddsTimingRole: return n.addsTiming;
+    case SkippedRole: return n.skipped;
     case TracksRole: return tracksOf(i);
     }
     return {};
@@ -77,7 +81,7 @@ QHash<int, QByteArray> ShareVm::roleNames() const
     return {{TypeRole, "type"}, {NodeIndexRole, "nodeIndex"}, {TitleRole, "title"}, {LabelRole, "label"}, {SubtitleRole, "subtitle"},
             {CoverRole, "cover"}, {AuthorsRole, "authors"}, {GenresRole, "genres"}, {LanguagesRole, "languages"}, {MoodsRole, "moods"},
             {DateTextRole, "dateText"}, {CheckedRole, "checked"}, {ExpandedRole, "expanded"}, {MainRole, "main"}, {HiddenRole, "hidden"},
-            {ExistingRole, "existing"}, {TracksRole, "tracks"}};
+            {ExistingRole, "existing"}, {AddsTimingRole, "addsTiming"}, {SkippedRole, "skipped"}, {TracksRole, "tracks"}};
 }
 
 // a card (or the card of a track) changed: only its row is told, so the list keeps its place
@@ -102,7 +106,7 @@ bool ShareVm::canGo() const
     if (!m_ready || m_busy)
         return false;
     for (const Node& n : m_nodes)
-        if (n.type == TrackRow && n.checked && !n.existing)
+        if (n.type == TrackRow && n.checked && n.takes())
             return true;
     return false;
 }
@@ -182,8 +186,14 @@ void ShareVm::setTree(const ShareTree& tree)
         n.durationMs = t.durationMs;
         n.cover = cover;
         n.existing = t.existing;
-        n.checked = !t.existing;   // a track the library has is not imported again
+        n.addsTiming = t.addsTiming;
+        n.linked = t.existing && parent >= 0 && !m_nodes.at(parent).skipped;   // no second copy of the audio, yet part of the list
+        n.checked = n.takes();
         m_nodes.append(n);
+        if (t.addsTiming && parent >= 0) {
+            m_nodes[parent].addsTiming = true;
+            m_nodes[parent].checked = true;
+        }
     };
     auto addArtists = [&](bool mainOnly, bool all) {
         for (const ShareArtistNode& a : tree.artists) {
@@ -234,7 +244,8 @@ void ShareVm::setTree(const ShareTree& tree)
             n.authors = a.authors.isEmpty() ? a.artists.split(QStringLiteral(", "), Qt::SkipEmptyParts) : a.authors;
             n.dateText = dateText(a.year, a.month, a.day);
             n.existing = a.existing;
-            n.checked = !a.existing;   // an album the library has is skipped
+            n.skipped = a.existing;    // an album the library has is skipped
+            n.checked = !n.skipped;
             addTags(n, a.tags);
             const int parent = static_cast<int>(m_nodes.size());
             m_nodes.append(n);
@@ -243,7 +254,7 @@ void ShareVm::setTree(const ShareTree& tree)
         }
     }
 
-    auto addPlaylist = [&](const QString& name, const QString& key, qint64 id, bool existing, const QList<ShareTrackNode>& tracks, const QString& coverRel, int index) {
+    auto addPlaylist = [&](const QString& name, const QString& key, qint64 id, bool existing, bool same, const QList<ShareTrackNode>& tracks, const QString& coverRel, int index) {
         Node n;
         n.type = PlaylistCard;
         n.id = id;
@@ -251,7 +262,9 @@ void ShareVm::setTree(const ShareTree& tree)
         n.title = name;
         n.label = QCoreApplication::translate("semplice::ShareVm", "Playlist");
         n.cover = coverUrl(coverRel);
-        n.existing = existing;   // a playlist of that name exists: the new one gets "(2)" - it is not skipped
+        n.existing = existing;   // a playlist of that name exists: the new one gets "(2)" ...
+        n.skipped = same;        // ... unless that one is this very list
+        n.checked = !same;
         const int parent = static_cast<int>(m_nodes.size());
         m_nodes.append(n);
         for (int j = 0; j < tracks.size(); ++j)
@@ -259,9 +272,9 @@ void ShareVm::setTree(const ShareTree& tree)
     };
     if (imp) {
         for (int i = 0; i < tree.playlists.size(); ++i)
-            addPlaylist(tree.playlists.at(i).name, QStringLiteral("playlist:%1").arg(i), 0, false, tree.playlists.at(i).tracks, tree.playlists.at(i).cover, i);
+            addPlaylist(tree.playlists.at(i).name, QStringLiteral("playlist:%1").arg(i), 0, tree.playlists.at(i).existing, tree.playlists.at(i).same, tree.playlists.at(i).tracks, tree.playlists.at(i).cover, i);
     } else if (tree.kind == ShareKind::Playlist) {
-        addPlaylist(tree.title, QStringLiteral("playlist:0"), tree.id, false, tree.tracks, tree.cover, 0);
+        addPlaylist(tree.title, QStringLiteral("playlist:0"), tree.id, false, false, tree.tracks, tree.cover, 0);
     }
     m_rows.clear();
     for (int i = 0; i < m_nodes.size(); ++i)
@@ -286,10 +299,13 @@ void ShareVm::toggle(int index)
             if (t.type == TrackRow && t.parent == index && t.checked)
                 any = true;
         const bool on = !any;
-        n.checked = on;
+        bool took = false;
         for (int i = 0; i < m_nodes.size(); ++i)
-            if (m_nodes[i].type == TrackRow && m_nodes[i].parent == index)
-                m_nodes[i].checked = on && !m_nodes[i].existing;
+            if (m_nodes[i].type == TrackRow && m_nodes[i].parent == index) {
+                m_nodes[i].checked = on && m_nodes[i].takes();
+                took = took || m_nodes[i].checked;
+            }
+        n.checked = n.skipped ? took : on;
     } else {
         n.checked = !n.checked;
         if (n.type == TrackRow && n.parent >= 0) {  // the card stays ticked while one of its tracks is
@@ -348,11 +364,13 @@ ImportSelection ShareVm::importSelection() const
     ImportSelection s;
     s.all = false;
     for (const Node& n : m_nodes) {
+        if (n.type == TrackRow && n.checked && n.addsTiming)
+            s.keys.insert(QStringLiteral("timing:") + n.key);
         if (n.type == ArtistCard) {
             s.artistHidden.insert(n.title, n.hidden);
             if (n.checked)
                 s.keys.insert(n.key);
-        } else if (n.checked && n.type != Heading && !n.existing) {
+        } else if (n.checked && n.type != Heading && (!n.existing || n.linked)) {
             s.keys.insert(n.key);
         } else if (n.checked && n.type == PlaylistCard) {
             s.keys.insert(n.key);

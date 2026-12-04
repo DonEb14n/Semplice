@@ -435,6 +435,18 @@ void LibraryEngine::loadArtistTags(int token, const QVariantList& artistIds)
     emit artistTagsReady(token, keys);
 }
 
+void LibraryEngine::saveLyrics(qint64 trackId, const QString& lyrics)
+{
+    if (!m_session) {
+        emit lyricsSaved(trackId, lyrics, static_cast<int>(ErrorCode::NotFound));
+        return;
+    }
+    auto r = m_session->library().setLyrics(TrackId(trackId), lyrics);
+    if (!r.ok())
+        SLOG_WARN(QStringLiteral("lyrics not saved: ") + r.error().devMessage);
+    emit lyricsSaved(trackId, lyrics, r.ok() ? 0 : static_cast<int>(r.error().code));
+}
+
 void LibraryEngine::loadShareTree(int kind, qint64 id)
 {
     if (!m_session)
@@ -484,7 +496,9 @@ void LibraryEngine::importShare(int token, const QString& path, const ImportSele
         return;
     }
     const ShareImportReport& rep = r.value();
-    emit shareFinished(token, true, 0, rep.albumsAdded, rep.albumsSkipped, rep.tracksAdded, rep.playlistsAdded);
+    for (const auto& held : rep.lyricsHeld)
+        emit lyricsHeld(held.first.value, held.second);
+    emit shareFinished(token, true, 0, rep.albumsAdded, rep.albumsSkipped, rep.tracksAdded, rep.playlistsAdded, rep.lyricsAdded, rep.lyricsFailed);
 }
 
 void LibraryEngine::runOperation(int token, int operation, qint64 a, qint64 b, const QString& text)

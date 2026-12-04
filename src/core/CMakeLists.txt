@@ -101,6 +101,8 @@ add_library(semplice_core STATIC
     tags/IAtomicReplace.cpp
     tags/TagService.h
     tags/TagService.cpp
+    tags/Lyrics.h
+    tags/Lyrics.cpp
     tags/GenreVocabulary.h
     tags/GenreVocabulary.cpp
     tags/GenreMap.h
@@ -117,6 +119,8 @@ add_library(semplice_core STATIC
     recommend/Recommender.cpp
     recommend/LibraryRecommendationSource.h
     recommend/LibraryRecommendationSource.cpp
+    presence/DiscordProtocol.h
+    presence/DiscordProtocol.cpp
     share/SmplFile.h
     share/SmplFile.cpp
     share/ShareService.h

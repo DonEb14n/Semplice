@@ -38,6 +38,9 @@ class SettingsVm : public QObject {
     Q_PROPERTY(QStringList layoutOrder READ layoutOrder NOTIFY layoutChanged FINAL)
     Q_PROPERTY(bool layoutQueueAbove READ layoutQueueAbove NOTIFY layoutChanged FINAL)
     Q_PROPERTY(bool layoutHotbarTop READ layoutHotbarTop NOTIFY layoutChanged FINAL)
+    // the Discord status (off by default, applied at once); not available while the build has no application id
+    Q_PROPERTY(bool discordAvailable READ discordAvailable CONSTANT FINAL)
+    Q_PROPERTY(bool discordEnabled READ discordEnabled WRITE setDiscordEnabled NOTIFY discordChanged FINAL)
 public:
     explicit SettingsVm(ISettings& settings, QObject* parent = nullptr);
 
@@ -68,6 +71,10 @@ public:
     QStringList layoutOrder() const { return m_layoutOrder; }
     bool layoutQueueAbove() const { return m_layoutQueueAbove; }
     bool layoutHotbarTop() const { return m_layoutHotbarTop; }
+    QString discordApplicationId() const;
+    bool discordAvailable() const { return !discordApplicationId().isEmpty(); }
+    bool discordEnabled() const;
+    void setDiscordEnabled(bool enabled);
     // "library", "main", "right" in the order they stand; "right" (the player and the queue) must be at an end. Kept at once.
     Q_INVOKABLE void setLayout(const QStringList& order, bool queueAbove, bool hotbarTop);
     static bool validLayoutOrder(const QStringList& order);
@@ -89,6 +96,7 @@ public:
 signals:
     void changed();
     void layoutChanged();
+    void discordChanged();
     void rescanChanged();
     void saved();                    // the name changed: greetings refresh
     void changeFolderRequested();    // QML opens the folder dialog (it owns the FolderDialog)

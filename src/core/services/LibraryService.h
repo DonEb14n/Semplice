@@ -52,6 +52,8 @@ public:
 
     // ---- creation ----
     Result<ArtistId> createArtist(const ArtistDraft& draft);
+    // Writes lyrics (LRC text) into the track's library file, together with its current tags. The file must not be open in the player.
+    Result<void> setLyrics(TrackId track, const QString& lyrics);
     Result<AlbumId> createAlbum(const AlbumDraft& draft, const JobContext& job = {});
     Result<PlaylistId> createPlaylist(const PlaylistDraft& draft, const JobContext& job = {});
     // New files added to an existing album / playlist (import onto an open page, Edit window "add tracks").

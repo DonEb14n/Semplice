@@ -95,6 +95,7 @@ public slots:
     void loadAlbumCard(qint64 id);      // negative: the Unsorted tracks of the hidden artist -id
     void loadPlaylistCard(qint64 id);
     void searchArtistsFor(const QString& text, int token);
+    void saveLyrics(qint64 trackId, const QString& lyrics);
     void loadShareTree(int kind, qint64 id);
     void exportShare(int token, const QString& path, const semplice::ShareSelection& selection);
     void describeShareFile(const QString& path, const QString& previewDir);
@@ -145,10 +146,12 @@ signals:
     void playlistCardReady(const semplice::PlaylistCard& card);
     void cardFailed(int pageKind, qint64 id);
     void artistsFound(const QList<semplice::ArtistRef>& artists, int token);
+    void lyricsHeld(qint64 trackId, const QString& lyrics);   // import: the player has the file the timing goes into
+    void lyricsSaved(qint64 trackId, const QString& lyrics, int code);   // code 0 = written
     void shareTreeReady(const semplice::ShareTree& tree);
     void shareProgress(int token, qint64 done, qint64 total);
     // a share export (isImport false) or import ended: code 0 = done; for an import: albums added, skipped, tracks added, playlists added
-    void shareFinished(int token, bool isImport, int code, int added, int skipped, int tracks, int playlists);
+    void shareFinished(int token, bool isImport, int code, int added, int skipped, int tracks, int playlists, int timed = 0, int untimed = 0);
     void artistTagsReady(int token, const QStringList& keys);
     void trackEditReady(const semplice::TrackEdit& track);
     void deletePlanReady(const semplice::DeleteSummary& plan);

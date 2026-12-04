@@ -1,6 +1,6 @@
 # Semplice
 
-**Semplice** is a fully offline music player for Windows with a *managed library*. You give it your music; it copies the files into a library folder that it keeps in order (`Artists/<artist>/<album>/`, `Playlists/`), remembers everything in a small database, and plays it. No accounts, no advertising, no internet connection.
+**Semplice** is a fully offline music player for Windows with a *managed library*. You give it your music; it copies the files into a library folder that it keeps in order (`Artists/<artist>/<album>/`, `Playlists/`), remembers everything in a small database, and plays it. No accounts, no advertising, no internet connection (an optional Discord status goes through the Discord app on your computer).
 
 Built with C++20, Qt 6 (QML), SQLite and TagLib.
 
@@ -9,8 +9,8 @@ Built with C++20, Qt 6 (QML), SQLite and TagLib.
 - **Managed library** - add files or folders (drag them onto the window); albums, singles, EPs and playlists are recognised from the tags. Your original files are never moved, changed or deleted; deleted items go to the Recycle Bin.
 - **Artists, albums, playlists** - cards with covers, tags (genres, lyric language, mood), an editor for everything, artists that can be hidden from the library.
 - **Home** - carousels built from your own library (recently played, discographies, years, decades, genres and combinations such as "Cheerful English Rap"); a recommender chooses what plays next.
-- **Player** - queue, shuffle / repeat, media keys and the Windows media panel, taskbar thumbnail buttons, a collapsible player mode with the controls in the hotbar.
-- **Share** - pack a playlist, an album or a whole discography, audio included, into one `.smpl` file; drop such a file on the window, tick what you want, and it is added to the library (what you already have is skipped).
+- **Player** - queue, shuffle / repeat, media keys and the Windows media panel, taskbar thumbnail buttons, a collapsible player mode with the controls in the hotbar, a full-screen mode over a moving gradient made from the colours of the cover, and an animated mark on the playing track; lyrics stored in the tags are shown there and follow the music, and plain lyrics can be timed by tapping along.
+- **Share** - pack a playlist, an album or a whole discography, audio included (with its tags and lyrics), into one `.smpl` file; drop such a file on the window, tick what you want, and it is added to the library (what you already have is skipped, though it can pick up lyric timing it lacks).
 - **Your window, your layout** - Settings -> Window placement: drag the library, the main window, the player, the queue and the hotbar where you want them. Light and dark themes, text size.
 - **Four languages** - English, Russian, Chinese (Simplified), Japanese.
 - **Safe by design** - every change to the library goes through a journal, so a crash or a power cut is repaired at the next start.
@@ -62,5 +62,16 @@ Semplice is free. If you like it, you can support me on Patreon: https://www.pat
 
 ## Changelog
 
-26.11.2026 v1.0 
-Public release
+04.12.2026
+v1.1
+- Full-screen player with an animated background from the cover's colours
+- Lyrics from the tags of a track in the full-screen player, scrolling with the music when they are time-stamped
+- Tap-to-sync: give plain lyrics their timing by tapping along; it is saved into the library copy of the track
+- Optional Discord status "Listening to ..." (off by default)
+- Animated indicator on the playing track
+- Fixed: an album started in the middle shows its earlier tracks in the queue panel
+- Community files for the repository (license, code of conduct, contributing, security, templates)
+
+26.11.2026 
+v1.0 
+- Public release

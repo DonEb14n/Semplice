@@ -26,7 +26,9 @@ public:
         return {};
     }
     void fileReady(const QString& path) override { ready << path; }
+    bool inUse(const QString&) const override { return playing; }
     bool refuse = false;
+    bool playing = false;           // every file counts as the one in the player
     QStringList released, ready;  // every path the storage asked us to let go of, and the ones given back
 };
 

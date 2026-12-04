@@ -29,6 +29,8 @@ public:
     void play() override;
     void pause() override;
     void stop() override;
+    // lets go of the file altogether (nothing is loaded afterwards), so that it can be rewritten; blocks until done
+    void unload();
     void seek(qint64 positionMs) override;
     void setVolume(double volume01) override;
     void setMuted(bool muted) override;

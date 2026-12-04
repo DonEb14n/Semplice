@@ -66,6 +66,7 @@ struct TagWrite {
     QStringList genres;                             // canonical English names; empty list removes the field
     CoverAction coverAction = CoverAction::Keep;
     CoverImage cover;                               // used when coverAction == Set
+    std::optional<QString> lyrics;                  // set: replaces every lyrics text of the file; nullopt keeps them
 };
 
 }  // namespace semplice

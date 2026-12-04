@@ -41,6 +41,8 @@ QtObject {
     readonly property color hairline: dark ? "#5A5A5A" : "#B3B3B3"            // line under panel titles, scroll bars
     readonly property color overlay: "#66000000"
     readonly property color onImage: "#FFFFFF"                                  // an icon on a picture / on the dark overlay
+    readonly property color textShadow: "#66000000"                             // under white words on a coloured background
+    readonly property color veil: "#101014"                                     // the dark between the window and the full-screen player
     readonly property color scrim: dark ? "#99000000" : "#99FFFFFF"             // what covers the program behind a dialog
     readonly property color dropZone: dark ? "#B31E1E1E" : "#B3FFFFFF"         // the square behind the import icon
     readonly property color bannerBackground: dark ? "#3A3A3A" : "#2B2B2B"

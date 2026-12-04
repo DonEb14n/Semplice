@@ -23,6 +23,25 @@ ApplicationWindow {
     readonly property int stateReady: 3
     // the other layout of the player: only the queue stays in the right column, the controls and the progress bar are in the hotbar
     property bool playerCollapsed: false
+
+    // the full-screen player: it takes the whole window (the window itself keeps its size) and shows only the cover, the
+    // neighbours in the queue and the controls. Going in and out, the window fades to dark and back.
+    property bool fullPlayer: false
+    property bool fullPlayerWanted: false
+    function setFullPlayer(on) {
+        if (on === fullPlayer || playerFade.running)
+            return
+        root.app.closePopups()
+        fullPlayerWanted = on
+        playerFade.start()
+    }
+    SequentialAnimation {
+        id: playerFade
+        NumberAnimation { target: veil; property: "opacity"; to: 1; duration: Theme.durationNormal * 1.4; easing.type: Easing.InQuad }
+        ScriptAction { script: root.fullPlayer = root.fullPlayerWanted }
+        PauseAnimation { duration: 80 }   // the new view is built while it is dark
+        NumberAnimation { target: veil; property: "opacity"; to: 0; duration: Theme.durationNormal * 2; easing.type: Easing.OutQuad }
+    }
     readonly property bool typing: activeFocusItem !== null && activeFocusItem.hasOwnProperty("cursorPosition")
 
     // the sizes of everything follow the window (1 at 1280 x 760, up to 1.6) and the text size of the settings
@@ -43,7 +62,7 @@ ApplicationWindow {
     }
 
     // ---- keyboard (SPEC 8.7)
-    Shortcut { sequence: "Space"; enabled: !root.typing; onActivated: root.app.player.toggle() }
+    Shortcut { sequence: "Space"; enabled: !root.typing && !root.app.lyrics.syncing; onActivated: root.app.player.toggle() }
     Shortcut { sequence: "Ctrl+Right"; onActivated: root.app.player.next() }
     Shortcut { sequence: "Ctrl+Left"; onActivated: root.app.player.previous() }
     Shortcut { sequence: "Ctrl+Up"; onActivated: root.app.player.stepVolume(0.05) }
@@ -52,7 +71,7 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+F"; onActivated: hotbar.focusSearch() }
     Shortcut { sequence: "Alt+Left"; onActivated: root.app.nav.back() }
     Shortcut { sequence: "Alt+Right"; onActivated: root.app.nav.forward() }
-    Shortcut { sequence: "Escape"; onActivated: root.app.closePopups() }
+    Shortcut { sequence: "Escape"; onActivated: root.app.lyrics.syncing ? root.app.lyrics.cancelSync() : root.app.popup === "" && root.fullPlayer ? root.setFullPlayer(false) : root.app.closePopups() }
 
     // Fixed-proportion zones (no splitters in v1.0): library | middle | right column, hotbar below.
     TitleBar {
@@ -162,6 +181,7 @@ ApplicationWindow {
                 height: root.playerCollapsed ? Math.max(Theme.px(120), content.playerHeight - player.foldedSaving) : content.playerHeight
                 Behavior on height { NumberAnimation { duration: Theme.durationNormal * 1.6; easing.type: Easing.InOutCubic } }
                 onToggleRequested: root.playerCollapsed = !root.playerCollapsed
+                onFullScreenRequested: root.setFullPlayer(true)
             }
             SidePanel {
                 app: root.app
@@ -203,6 +223,28 @@ ApplicationWindow {
             visible: root.app.startup === 1 || root.app.startup === 2 || root.app.startup === 4
             x: middle.x + (middle.width - width) / 2
             y: middle.y + (middle.height - height) / 2
+        }
+
+        Loader {   // the full-screen player lies over all the panels (the popups, further down, lie over it)
+            anchors.fill: parent
+            anchors.margins: -Theme.gap
+            z: 45
+            active: root.fullPlayer
+            sourceComponent: FullPlayer {
+                app: root.app
+                onExitRequested: root.setFullPlayer(false)
+            }
+        }
+
+        Rectangle {   // the dark of the way in and out of the full-screen player
+            id: veil
+            anchors.fill: parent
+            anchors.margins: -Theme.gap
+            z: 70
+            color: Theme.veil
+            opacity: 0
+            visible: opacity > 0
+            MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }
         }
 
         // ---- popups: any click outside closes them (the hotbar closes them itself)

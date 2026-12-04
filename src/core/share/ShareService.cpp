@@ -2,6 +2,8 @@
 
 #include "core/services/LibraryServiceInternal.h"
 #include "core/share/SmplFile.h"
+#include "core/storage/OwnFiles.h"
+#include "core/tags/Lyrics.h"
 #include "core/util/Clock.h"
 
 #include <QDateTime>
@@ -220,6 +222,7 @@ Result<void> ShareService::exportTo(const QString& path, const ShareSelection& s
                            {QStringLiteral("size"), static_cast<double>(track->fileSize)},
                            {QStringLiteral("blob"), blob},
                            {QStringLiteral("embeddedCover"), track->hasEmbeddedCover},
+                           {QStringLiteral("timedLyrics"), readLyrics(absolute(track->filePath)).synced},
                            {QStringLiteral("tags"), toJson(own)}};
     };
     auto albumJson = [&](const Album& a, int n) -> Result<QJsonObject> {
@@ -343,6 +346,25 @@ Result<void> ShareService::exportTo(const QString& path, const ShareSelection& s
 
 // ------------------------------------------------------------------------------------------ import
 
+// The timed lyrics (as LRC text) that a track of a package would give to the library's copy of it; empty: nothing to give,
+// because the file brings no timing or the copy is timed already (its own timing is never replaced).
+Result<QString> ShareService::timingFor(const SmplReader& reader, const QJsonObject& packed, const QString& libraryFile,
+                                        const QString& temporary, const JobContext& job)
+{
+    const QJsonValue flag = packed.value(QStringLiteral("timedLyrics"));  // absent in files made before 1.1
+    if (flag.isBool() && !flag.toBool())
+        return QString();
+    const QString blob = packed.value(QStringLiteral("blob")).toString();
+    if (!QFileInfo::exists(libraryFile) || !reader.hasBlob(blob) || readLyrics(libraryFile).synced)
+        return QString();
+    const QString extension = packed.value(QStringLiteral("extension")).toString();
+    const QString target = temporary + QStringLiteral("/lyrics") + (extension.isEmpty() ? QString() : QLatin1Char('.') + extension);
+    SEMPLICE_TRY(reader.extract(blob, target, job));
+    const Lyrics theirs = readLyrics(target);
+    (void)ownfiles::removeFile(target);
+    return theirs.synced ? toLrc(theirs.lines) : QString();
+}
+
 Result<ShareTree> ShareService::describeFile(const QString& path, const QString& previewDir)
 {
     SmplReader reader;
@@ -366,6 +388,7 @@ Result<ShareTree> ShareService::describeFile(const QString& path, const QString&
     tree.kind = kind == QLatin1String("artist") ? ShareKind::Artist : kind == QLatin1String("playlist") ? ShareKind::Playlist : ShareKind::Album;
     tree.title = manifest.value(QStringLiteral("name")).toString();
 
+    QTemporaryDir scratch;  // a packed track is unpacked here to look at its lyrics
     auto trackNode = [&](const QJsonObject& t) -> Result<ShareTrackNode> {
         ShareTrackNode node;
         node.title = t.value(QStringLiteral("title")).toString();
@@ -376,6 +399,12 @@ Result<ShareTree> ShareService::describeFile(const QString& path, const QString&
         node.artists = names.join(QStringLiteral(", "));
         SEMPLICE_ASSIGN(known, tracks.findByHash(QByteArray::fromHex(t.value(QStringLiteral("hash")).toString().toLatin1())));
         node.existing = known.has_value();
+        if (known)
+            node.id = known->id.value;
+        if (known && scratch.isValid()) {
+            SEMPLICE_ASSIGN(timing, timingFor(reader, t, absolute(known->filePath), scratch.path(), {}));
+            node.addsTiming = !timing.isEmpty();
+        }
         return node;
     };
 
@@ -414,9 +443,24 @@ Result<ShareTree> ShareService::describeFile(const QString& path, const QString&
         node.cover = preview(p.value(QStringLiteral("cover")).toString());
         SEMPLICE_ASSIGN(clash, playlists.findByName(node.name));
         node.existing = clash.has_value();
+        QList<TrackId> owned;
         for (const QJsonValue& tv : p.value(QStringLiteral("tracks")).toArray()) {
             SEMPLICE_ASSIGN(t, trackNode(tv.toObject()));
             node.tracks.append(t);
+            if (t.existing)
+                owned.append(TrackId(t.id));
+        }
+        // is one of the playlists of that name ("Name", "Name (2)" ...) this very list?
+        if (!owned.isEmpty() && owned.size() == node.tracks.size()) {
+            QString name = node.name;
+            for (int n = 2; !node.same; ++n) {
+                SEMPLICE_ASSIGN(found, playlists.findByName(name));
+                if (!found)
+                    break;
+                SEMPLICE_ASSIGN(have, playlists.tracks(found->id));
+                node.same = have == owned;
+                name = node.name + QStringLiteral(" (%1)").arg(n);
+            }
         }
         tree.playlists.append(node);
     }
@@ -596,6 +640,39 @@ Result<ShareImportReport> ShareService::importFrom(const QString& path, const Jo
             return created.error();
         ++report.playlistsAdded;
         report.tracksAdded += newTracks;
+    }
+
+    // tracks the library has already (also those of a skipped album) get the timed lyrics of the file, if they have none.
+    // Tracks that were just added carry theirs and are passed over.
+    QSet<qint64> timed;
+    auto giveTiming = [&](const QJsonObject& t, const QString& key) -> Result<void> {
+        if (!selection.has(QStringLiteral("timing:") + key))
+            return {};
+        SEMPLICE_ASSIGN(known, tracks.findByHash(QByteArray::fromHex(t.value(QStringLiteral("hash")).toString().toLatin1())));
+        if (!known || timed.contains(known->id.value))
+            return {};
+        SEMPLICE_ASSIGN(timing, timingFor(reader, t, absolute(known->filePath), temp.path(), job));
+        if (timing.isEmpty())
+            return {};
+        timed.insert(known->id.value);
+        const auto written = m_library.setLyrics(known->id, timing);
+        if (written.ok())
+            ++report.lyricsAdded;
+        else if (written.error().code == ErrorCode::FileLocked)
+            report.lyricsHeld.append({known->id, timing});  // the player has the file: the caller writes it
+        else
+            ++report.lyricsFailed;  // the rest of the import stands
+        return {};
+    };
+    for (int i = 0; i < albumList.size(); ++i) {
+        const QJsonArray all = albumList.at(i).toObject().value(QStringLiteral("tracks")).toArray();
+        for (int j = 0; j < all.size(); ++j)
+            SEMPLICE_TRY(giveTiming(all.at(j).toObject(), QStringLiteral("track:%1:%2").arg(i).arg(j)));
+    }
+    for (int i = 0; i < playlistList.size(); ++i) {
+        const QJsonArray all = playlistList.at(i).toObject().value(QStringLiteral("tracks")).toArray();
+        for (int j = 0; j < all.size(); ++j)
+            SEMPLICE_TRY(giveTiming(all.at(j).toObject(), QStringLiteral("ptrack:%1:%2").arg(i).arg(j)));
     }
 
     // the artists of the file: a picture and tags only for those that have none yet

@@ -182,6 +182,30 @@ QString SettingsVm::licenseText() const
     return QString::fromUtf8(f.readAll());
 }
 
+namespace {
+// The id of the "Semplice" application at https://discord.com/developers/applications (docs/design-notes/M13-discord.md).
+// It is not a secret. (Empty would leave the Discord switch in the settings disabled.)
+const QString kDiscordApplicationId = QStringLiteral("1578095814692048926");
+}  // namespace
+
+QString SettingsVm::discordApplicationId() const
+{
+    return m_settings.uiValue(QStringLiteral("discord/applicationId"), kDiscordApplicationId).trimmed();
+}
+
+bool SettingsVm::discordEnabled() const
+{
+    return discordAvailable() && m_settings.uiValue(QStringLiteral("discord/enabled"), QStringLiteral("0")) == QLatin1String("1");
+}
+
+void SettingsVm::setDiscordEnabled(bool enabled)
+{
+    if (!discordAvailable() || enabled == discordEnabled())
+        return;
+    m_settings.setUiValue(QStringLiteral("discord/enabled"), enabled ? QStringLiteral("1") : QStringLiteral("0"));
+    emit discordChanged();
+}
+
 bool SettingsVm::validLayoutOrder(const QStringList& order)
 {
     return order.size() == 3 && order.contains(QStringLiteral("library")) && order.contains(QStringLiteral("main")) &&
