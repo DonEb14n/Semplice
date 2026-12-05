@@ -1,8 +1,11 @@
+<img width="3164" height="1340" alt="Header" src="https://github.com/user-attachments/assets/8c4ca135-2863-4f0b-92df-2d777544c65d" />
 # Semplice
 
 **Semplice** is a fully offline music player for Windows with a *managed library*. You give it your music; it copies the files into a library folder that it keeps in order (`Artists/<artist>/<album>/`, `Playlists/`), remembers everything in a small database, and plays it. No accounts, no advertising, no internet connection (an optional Discord status goes through the Discord app on your computer).
 
 Built with C++20, Qt 6 (QML), SQLite and TagLib.
+
+<img width="1541" height="937" alt="pic1" src="https://github.com/user-attachments/assets/d3e98388-c4b0-40ab-b8f4-40504ec7e0e0" />
 
 ## Features
 
@@ -61,17 +64,11 @@ The license and user agreement is in `resources/license/LICENSE.txt` (also shown
 Semplice is free. If you like it, you can support me on Patreon: https://www.patreon.com/DonEb14n
 
 ## Changelog
+See "Releases" tab for more information
 
-04.12.2026
-v1.1
-- Full-screen player with an animated background from the cover's colours
-- Lyrics from the tags of a track in the full-screen player, scrolling with the music when they are time-stamped
-- Tap-to-sync: give plain lyrics their timing by tapping along; it is saved into the library copy of the track
-- Optional Discord status "Listening to ..." (off by default)
-- Animated indicator on the playing track
-- Fixed: an album started in the middle shows its earlier tracks in the queue panel
-- Community files for the repository (license, code of conduct, contributing, security, templates)
+## Screenshoots
+<img width="1541" height="937" alt="pic4" src="https://github.com/user-attachments/assets/77338473-1a32-42fa-9f4e-06b26e99b36e" />
 
-26.11.2026 
-v1.0 
-- Public release
+<img width="1541" height="937" alt="pic3" src="https://github.com/user-attachments/assets/975d6cec-3dde-4879-a70a-9f8896e8af8e" />
+
+<img width="1541" height="937" alt="pic2" src="https://github.com/user-attachments/assets/601612e6-ed00-4f69-8ed0-cf9d97d14215" />
