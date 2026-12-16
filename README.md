@@ -1,5 +1,6 @@
 <img width="3164" height="1340" alt="Header" src="https://github.com/user-attachments/assets/8c4ca135-2863-4f0b-92df-2d777544c65d" />
-# Semplice
+
+## Semplice
 
 **Semplice** is a fully offline music player for Windows with a *managed library*. You give it your music; it copies the files into a library folder that it keeps in order (`Artists/<artist>/<album>/`, `Playlists/`), remembers everything in a small database, and plays it. No accounts, no advertising, no internet connection (an optional Discord status goes through the Discord app on your computer).
 
