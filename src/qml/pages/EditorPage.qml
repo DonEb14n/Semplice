@@ -563,6 +563,24 @@ Item {
                     active: !page.ed.busy
                     onClicked: page.app.requestDelete(page.isArtist ? Ops.deleteArtist : page.isAlbum ? Ops.deleteAlbum : Ops.deletePlaylist, page.ed.id)
                 }
+            // a dropped folder of albums is added one by one: which one this is, and a way out of all of them
+            Row {
+                visible: page.app.batchTotal > 1 && !page.ed.editing
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: Theme.space2
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: qsTr("Adding %1 of %2").arg(page.app.batchPosition).arg(page.app.batchTotal)
+                    color: Theme.text
+                    font.pixelSize: Theme.fontBody
+                }
+                PillButton {
+                    text: qsTr("Cancel all")
+                    active: !page.ed.busy
+                    onClicked: page.app.cancelAllImports()
+                }
+            }
             Row {
                 id: cancelSaveRow
                 anchors.right: parent.right
@@ -574,7 +592,7 @@ Item {
                     iconSize: Theme.iconSmall
                     padding: Theme.space2
                     active: !page.ed.busy
-                    onClicked: page.app.nav.back()
+                    onClicked: page.app.cancelEditor()
                 }
                 IconButton {
                     icon: "save"

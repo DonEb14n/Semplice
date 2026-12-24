@@ -49,6 +49,8 @@ public:
     // Straight to the previous track in the history (clicking it in the side panel): no 5-second rule.
     void previousTrack();
     bool playAt(int group, int index);  // click in the queue panels
+    // "Add to queue" (track menu): plays right after the current track. False: nothing is playing or the track cannot be played.
+    bool queueNext(const QueueTrack& track);
     void seek(qint64 positionMs);
 
     bool canPrevious() const;

@@ -25,6 +25,8 @@ QString BannerVm::titleFor(const Banner& b)
         return tr("Share");
     if (b.key.startsWith(QLatin1String("lyrics_")))
         return tr("Lyrics");
+    if (b.key == QLatin1String("queued_next"))
+        return tr("Queue");
     return tr("Error %1").arg(b.detail.isEmpty() ? QStringLiteral("-1") : b.detail);  // the "Error -1" banner
 }
 
@@ -32,6 +34,8 @@ QString BannerVm::textFor(const Banner& b)
 {
     if (b.key == QLatin1String("tracks_skipped"))
         return tr("%n track(s) could not be played and were skipped.", nullptr, b.count);
+    if (b.key == QLatin1String("queued_next"))
+        return tr("This track will play next.");
     if (b.key == QLatin1String("folder_not_empty"))
         return tr("The selected directory is not empty.");
     if (b.key == QLatin1String("folder_missing"))

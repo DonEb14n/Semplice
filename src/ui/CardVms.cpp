@@ -97,20 +97,73 @@ QStringList tagDisplayNames(const QStringList& keys, const GenreVocabulary* genr
 void TrackTableModel::setRows(QList<TrackRow> rows, const QString& libraryRoot)
 {
     beginResetModel();
-    m_rows = std::move(rows);
+    m_all = std::move(rows);
+    m_shown = arrangeTracks(m_all, m_view);
     m_root = libraryRoot;
     endResetModel();
     emit countChanged();
+}
+
+void TrackTableModel::rearrange()
+{
+    beginResetModel();
+    m_shown = arrangeTracks(m_all, m_view);
+    endResetModel();
+    emit countChanged();
+    emit viewChanged();
+}
+
+void TrackTableModel::chooseSort(int key)
+{
+    if (key < TrackViewSettings::PlaylistOrder || key > TrackViewSettings::Year || key == m_view.sortKey)
+        return;
+    m_view.sortKey = key;
+    m_view.sortDown = true;
+    rearrange();
+}
+
+void TrackTableModel::setSortDown(bool down)
+{
+    if (down == m_view.sortDown)
+        return;
+    m_view.sortDown = down;
+    rearrange();
+}
+
+void TrackTableModel::toggleType(int albumType)
+{
+    if (albumType < 0 || albumType > static_cast<int>(AlbumType::Other))
+        return;
+    m_view.typeMask ^= (1u << albumType);
+    if (m_view.typeMask == 0)
+        m_view.typeMask = TrackViewSettings::kAllTypes;   // hiding everything makes no sense: show all again
+    rearrange();
+}
+
+void TrackTableModel::resetView()
+{
+    if (m_view.isDefault())
+        return;
+    m_view = {};
+    rearrange();
+}
+
+QVariantList TrackTableModel::shownTrackIds() const
+{
+    QVariantList ids;
+    for (int i : m_shown)
+        ids.append(m_all.at(i).id);
+    return ids;
 }
 
 QVariant TrackTableModel::data(const QModelIndex& index, int role) const
 {
     if (!index.isValid() || index.row() < 0 || index.row() >= rowCount())
         return {};
-    const TrackRow& r = m_rows.at(index.row());
+    const TrackRow& r = m_all.at(m_shown.at(index.row()));
     switch (role) {
     case TrackIdRole: return r.id;
-    case PositionRole: return r.position;
+    case PositionRole: return viewActive() ? index.row() + 1 : r.position;   // a sorted list is numbered as it is shown
     case Qt::DisplayRole:
     case TitleRole: return r.title;
     case ArtistRole: return r.artistsText();
@@ -285,6 +338,8 @@ void PlaylistCardVm::open(qint64 id)
 {
     if (id == m_id && m_ready)
         return;
+    if (id != m_id)
+        m_tracks.resetView();   // another playlist shows in its own order
     m_id = id;
     m_ready = false;
     emit changed();

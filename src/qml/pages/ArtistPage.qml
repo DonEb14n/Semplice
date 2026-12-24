@@ -34,6 +34,8 @@ ListView {
                     height: Theme.px(72)
                     letter: page.card.letter
                     source: page.card.avatar
+                    clickable: source.length > 0
+                    onActivated: page.app.openZoom(source, true)
                 }
                 Column {
                     anchors.verticalCenter: parent.verticalCenter

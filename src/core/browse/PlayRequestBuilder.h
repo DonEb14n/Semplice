@@ -25,6 +25,8 @@ public:
     Result<PlayRequest> hiddenArtist(ArtistId artist);
     Result<PlayRequest> album(AlbumId album);       // one album, then recommendations
     Result<PlayRequest> playlist(PlaylistId playlist);  // one playlist, stops at the end
+    // The playlist as the page shows it (sorted / filtered): its tracks that are in `shown`, in that order.
+    Result<PlayRequest> playlistView(PlaylistId playlist, const QList<TrackId>& shown);
     // A single track chosen in the search results: a queue of just that track, no endless stream.
     Result<PlayRequest> singleTrack(TrackId track);
 

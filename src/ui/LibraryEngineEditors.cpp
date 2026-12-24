@@ -2,6 +2,7 @@
 
 #include "core/db/ArtistRepo.h"
 #include "core/db/TagRepo.h"
+#include "core/services/ImportBatches.h"
 #include "core/util/Logger.h"
 
 #include <QFileInfo>
@@ -62,6 +63,14 @@ void LibraryEngine::clearScan()
 {
     m_scan = {};
     m_proposal = {};
+}
+
+void LibraryEngine::planImport(int token, const QStringList& paths)
+{
+    QVariantList out;
+    for (const QStringList& batch : splitImportBatches(paths))
+        out.append(batch);
+    emit importPlanReady(token, out);
 }
 
 void LibraryEngine::scanFiles(int token, const QStringList& paths, qint64 preselectedArtist, bool reset)

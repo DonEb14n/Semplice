@@ -25,6 +25,8 @@ struct TrackRow {
     qint64 durationMs = 0;
     bool hasEmbeddedCover = false;
     QString coverPath;            // album cover, library-relative
+    int albumType = 5;            // AlbumType of that album (Other when the track has none)
+    int year = 0;                 // release year of that album, 0 = unknown
     QString filePath;             // library-relative (to read the embedded picture)
     int memberships = 1;          // containers holding the track; "Remove" needs more than one (UI p.38)
     bool inPlaylist = false;      // lives in a playlist now

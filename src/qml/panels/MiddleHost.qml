@@ -53,6 +53,8 @@ Panel {
                 if (!flick || wanted < 0)
                     return
                 if (flick.contentHeight - flick.height >= wanted) {
+                    if (flick.followTop !== undefined)
+                        flick.followTop = false   // a place the user left is not the top
                     flick.contentY = flick.originY + wanted
                     wanted = -1
                 }

@@ -46,6 +46,29 @@ class TstPlayQueue : public QObject {
     Q_OBJECT
 
 private slots:
+    // 1.2: "Add to queue" in the track menu
+    void queuedTracksPlayNextInTheOrderTheyWereAdded()
+    {
+        PlayQueue q;
+        QVERIFY(!q.insertNext({TrackId(90), 0}));   // nothing is playing: nothing to put it after
+        QVERIFY(q.start(requestOf({makeGroup(OriginKind::Album, 1, 10, 4)}), false, RepeatMode::Off));
+        QVERIFY(q.insertNext({TrackId(90), 0}));
+        QVERIFY(q.insertNext({TrackId(91), 0}));
+        QCOMPARE(playThrough(q), (QList<qint64>{10, 90, 91, 11, 12, 13}));
+
+        PlayQueue s(7);   // under shuffle too: right behind the track that plays
+        QVERIFY(s.start(requestOf({makeGroup(OriginKind::Album, 1, 10, 6)}), true, RepeatMode::Off));
+        QVERIFY(s.insertNext({TrackId(90), 0}));
+        QVERIFY(s.insertNext({TrackId(91), 0}));
+        QCOMPARE(s.upNext(2).first().track.value, qint64(90));
+        QCOMPARE(s.upNext(2).last().track.value, qint64(91));
+        QCOMPARE(s.advance(false), PlayQueue::Step::Moved);
+        QCOMPARE(cur(s), qint64(90));
+        QVERIFY(s.insertNext({TrackId(92), 0}));    // added while a queued one plays: after the ones still waiting
+        QCOMPARE(s.upNext(2).first().track.value, qint64(91));
+        QCOMPARE(s.upNext(2).last().track.value, qint64(92));
+    }
+
     void emptyRequestsAreRefused()
     {
         PlayQueue q;

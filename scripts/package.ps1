@@ -90,7 +90,11 @@ if ($Compiler -eq 'mingw') {
     Get-ChildItem $folder -Filter 'Semplice.exe' | ForEach-Object {
         & $objcopy --only-keep-debug $_.FullName (Join-Path $symbols ($_.Name + '.debug'))
         & $strip --strip-debug $_.FullName
+        if ($LASTEXITCODE -ne 0) { throw "strip failed" }
         & $objcopy "--add-gnu-debuglink=$(Join-Path $symbols ($_.Name + '.debug'))" $_.FullName
+        $mb = [math]::Round((Get-Item $_.FullName).Length / 1MB, 1)
+        Write-Host "Semplice.exe after stripping: $mb MB"
+        if ($mb -gt 80) { throw "Semplice.exe is still $mb MB (debug info not stripped); GitHub refuses files over 100 MB" }
     }
 } else {
     Copy-Item (Join-Path $build 'Semplice.pdb') $symbols -ErrorAction SilentlyContinue

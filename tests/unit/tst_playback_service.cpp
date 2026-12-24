@@ -624,6 +624,41 @@ private slots:
         QVERIFY(rig.backend.isPlaying());
     }
 
+    // 1.2 bug: a restored queue was given the seed 1, so after every start of the app the first shuffle came out the same
+    void aRestoredQueueShufflesWithTheServicesOwnSeed()
+    {
+        Rig rig;
+        rig.catalog.addRange(1, 30);
+        rig.service->play(request({group(OriginKind::Discography, 5, 1, 30)}, AfterEnd::Stop));
+        rig.service->persist();
+        const QJsonObject saved = rig.store.loadSession();   // the app that was closed
+        auto orderWithSeed = [&](quint64 seed) {
+            rig.service.reset();
+            rig.store.saveSession(saved);
+            PlaybackService::Dependencies deps{rig.backend, rig.catalog, rig.store, rig.clock, nullptr, &rig.settings, seed};
+            rig.service = std::make_unique<PlaybackService>(deps);
+            rig.service->restore();
+            rig.service->setShuffle(true);
+            return rig.service->queue().currentGroupInOrder();
+        };
+        QVERIFY(orderWithSeed(11) != orderWithSeed(22));
+    }
+
+    void aQueuedTrackPlaysNextAndTheAlbumGoesOn()
+    {
+        Rig rig;
+        rig.catalog.addRange(1, 4);
+        rig.catalog.addRange(50, 1);
+        QVERIFY(!rig.service->queueNext({TrackId(50), 0, ContainerKind::Album}));       // nothing plays yet
+        rig.service->play(request({group(OriginKind::Album, 5, 1, 4)}, AfterEnd::Stop));
+        QVERIFY(!rig.service->queueNext({TrackId(999), 0, ContainerKind::Album}));      // a track that cannot be played
+        QVERIFY(rig.service->queueNext({TrackId(50), 0, ContainerKind::Album}));
+        rig.service->next();
+        QCOMPARE(rig.current(), 50);
+        rig.service->next();
+        QCOMPARE(rig.current(), 2);
+    }
+
     void shuffleOrderIsRestoredToo()
     {
         Rig rig;

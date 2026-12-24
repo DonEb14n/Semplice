@@ -60,6 +60,8 @@ public:
     // ---- editing from outside
     void appendGroup(const QueueGroup& group);
     void appendToGroup(int group, const QList<QueueTrack>& tracks);
+    // "Add to queue": the track becomes the next one, behind those that were queued before it. False: nothing is playing.
+    bool insertNext(const QueueTrack& track);
     struct RemoveResult {
         int removed = 0;
         bool currentRemoved = false;
@@ -70,6 +72,7 @@ public:
 
     // ---- persistence
     QJsonObject toJson() const;
+    void adoptRandomnessOf(const PlayQueue& other) { m_rng = other.m_rng; }   // a restored queue goes on with the owner's random numbers
     static std::optional<PlayQueue> fromJson(const QJsonObject& object, quint64 seed = 1);
 
 private:

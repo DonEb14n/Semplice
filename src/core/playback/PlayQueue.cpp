@@ -395,6 +395,22 @@ void PlayQueue::appendToGroup(int group, const QList<QueueTrack>& tracks)
     }
 }
 
+bool PlayQueue::insertNext(const QueueTrack& track)
+{
+    if (m_group < 0)
+        return false;
+    GroupState& gs = m_groups[m_group];
+    const int idx = static_cast<int>(gs.group.tracks.size());
+    gs.group.tracks.append(track);
+    gs.group.tracks.last().queued = true;
+    gs.played.append(false);
+    int p = std::clamp(gs.pos + 1, 0, static_cast<int>(gs.order.size()));
+    while (p < gs.order.size() && gs.group.tracks.at(gs.order.at(p)).queued)
+        ++p;
+    gs.order.insert(p, idx);
+    return true;
+}
+
 PlayQueue::RemoveResult PlayQueue::removeTracks(const QSet<TrackId>& ids)
 {
     RemoveResult result;

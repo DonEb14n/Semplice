@@ -136,12 +136,24 @@ Panel {
         }
     }
     IconButton {
+        id: settingsButton
         x: panel.middleX + panel.middleWidth - width - Theme.space2
         anchors.verticalCenter: parent.verticalCenter
         icon: "settings"
-        tooltip: qsTr("Settings")
+        tooltip: panel.app.settingsVm.updateAvailable ? qsTr("Settings - a new version is available") : qsTr("Settings")
         outlined: true
         padding: Theme.space2
+        // a new version is out: a dot at the top right corner of the icon
+        Rectangle {
+            visible: panel.app.settingsVm.updateAvailable
+            width: Theme.px(10)
+            height: width
+            radius: width / 2
+            color: Theme.danger
+            border.width: 2
+            border.color: Theme.surface
+            anchors { top: parent.top; right: parent.right; topMargin: Theme.px(-1); rightMargin: Theme.px(-1) }
+        }
         onClicked: {
             panel.app.closePopups()
             // on the settings page the same button goes back to where the user came from; what was changed there is kept

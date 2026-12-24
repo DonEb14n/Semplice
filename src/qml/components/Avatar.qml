@@ -8,6 +8,8 @@ Item {
     property string source: ""
     property string letter: ""
     property bool round: true
+    property bool clickable: false          // a click on the picture asks for it to be shown large
+    signal activated
 
     implicitWidth: Theme.px(40)
     implicitHeight: Theme.px(40)
@@ -56,6 +58,12 @@ Item {
     property int readyPixels: 64            // the size that picture was loaded at (the shown image keeps it until the next one is ready)
     onSourceChanged: if (source.length === 0) readySource = ""
     onShapedSourceChanged: if (source.length === 0) readySource = ""
+
+    TapHandler {
+        enabled: root.clickable
+        onTapped: root.activated()
+    }
+    HoverHandler { enabled: root.clickable; cursorShape: Qt.PointingHandCursor }
 
     Image {
         id: probe

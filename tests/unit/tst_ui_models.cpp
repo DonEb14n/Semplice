@@ -11,6 +11,7 @@
 #include "ui/QueueVm.h"
 #include "ui/SettingsVm.h"
 #include "ui/SearchVm.h"
+#include "ui/CardVms.h"
 #include "ui/ShareVm.h"
 
 #include <QSignalSpy>
@@ -34,6 +35,37 @@ class TstUiModels : public QObject {
     Q_OBJECT
 
 private slots:
+    void theTracksOfAPlaylistCanBeSortedAndFiltered()
+    {
+        auto row = [](int id, const QString& title, AlbumType type) {
+            TrackRow r;
+            r.id = id;
+            r.position = id;
+            r.title = title;
+            r.albumType = static_cast<int>(type);
+            return r;
+        };
+        TrackTableModel model;
+        model.setRows({row(1, QStringLiteral("b"), AlbumType::Album), row(2, QStringLiteral("a"), AlbumType::Single),
+                       row(3, QStringLiteral("c"), AlbumType::Album)}, QString());
+        QSignalSpy changed(&model, &TrackTableModel::viewChanged);
+        QVERIFY(!model.viewActive());
+        QCOMPARE(model.shownTrackIds(), (QVariantList{1, 2, 3}));
+        model.chooseSort(TrackViewSettings::Alphabetical);
+        QVERIFY(model.viewActive());
+        QCOMPARE(model.shownTrackIds(), (QVariantList{2, 1, 3}));
+        QCOMPARE(model.data(model.index(0, 0), TrackTableModel::PositionRole).toInt(), 1);   // numbered as listed
+        model.toggleType(static_cast<int>(AlbumType::Single));                               // singles are hidden
+        QCOMPARE(model.shownTrackIds(), (QVariantList{1, 3}));
+        QCOMPARE(model.count(), 2);
+        QCOMPARE(model.total(), 3);
+        QCOMPARE(model.trackAt(0), qint64(1));
+        model.resetView();
+        QVERIFY(!model.viewActive());
+        QCOMPARE(model.shownTrackIds(), (QVariantList{1, 2, 3}));
+        QVERIFY(changed.count() >= 3);
+    }
+
     void ownedSongsStayInANewPlaylistAndAlbum()
     {
         ShareTrackNode fresh;
@@ -217,6 +249,35 @@ private slots:
         vm.setTheme(QStringLiteral("true-white"));
         vm.reload();  // leaving the page without saving drops the draft
         QCOMPARE(vm.theme(), QStringLiteral("dark"));
+    }
+
+    // ================================================================ settings: the update check (the network part is not run here)
+    void aKnownNewerVersionLightsTheDotAndTheCheckCanBeSwitchedOff()
+    {
+        QTemporaryDir dir;
+        SettingsService settings(dir.filePath(QStringLiteral("s.ini")));
+        QCoreApplication::setApplicationVersion(QStringLiteral("1.2.0"));
+        {
+            SettingsVm vm(settings);
+            QVERIFY(vm.updateCheckEnabled());          // on unless switched off
+            QVERIFY(!vm.updateAvailable());
+            QVERIFY(vm.updateStatus().isEmpty());
+            vm.setUpdateCheckEnabled(false);
+            QVERIFY(!vm.updateCheckEnabled());
+            vm.checkForUpdatesIfDue();                 // off: nothing is asked (this would otherwise need the network)
+            QVERIFY(!vm.updateChecking());
+        }
+        settings.setUiValue(QStringLiteral("update/latest"), QStringLiteral("1.3.0"));      // what an earlier check found
+        {
+            SettingsVm vm(settings);
+            QVERIFY(!vm.updateCheckEnabled());         // kept
+            QVERIFY(vm.updateAvailable());             // the dot is there from the first moment
+            QCOMPARE(vm.latestVersion(), QStringLiteral("1.3.0"));
+            QVERIFY(vm.updateStatus().contains(QStringLiteral("1.3.0")));
+        }
+        settings.setUiValue(QStringLiteral("update/latest"), QStringLiteral("1.2.0"));      // the owner has updated since
+        QVERIFY(!SettingsVm(settings).updateAvailable());
+        QCoreApplication::setApplicationVersion(QString());
     }
 
     // ================================================================ library view-model

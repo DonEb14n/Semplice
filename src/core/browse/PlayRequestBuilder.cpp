@@ -112,6 +112,24 @@ Result<PlayRequest> PlayRequestBuilder::playlist(PlaylistId id)
     return request;
 }
 
+Result<PlayRequest> PlayRequestBuilder::playlistView(PlaylistId id, const QList<TrackId>& shown)
+{
+    auto full = playlist(id);
+    if (!full.ok())
+        return full.error();
+    QSet<TrackId> members;
+    for (const QueueTrack& t : std::as_const(full.value().groups.first().tracks))
+        members.insert(t.track);
+    QList<QueueTrack> kept;
+    for (TrackId t : shown)
+        if (members.contains(t))
+            kept.append({t});
+    if (kept.isEmpty())
+        return Error::make(ErrorCode::NotFound, QStringLiteral("no track of the playlist is shown"));
+    full.value().groups.first().tracks = kept;
+    return full;
+}
+
 Result<PlayRequest> PlayRequestBuilder::singleTrack(TrackId id)
 {
     TrackRepo tracks(m_db);

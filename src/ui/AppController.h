@@ -66,6 +66,10 @@ class AppController : public QObject {
     Q_PROPERTY(QObject* palette READ palette CONSTANT FINAL)
     Q_PROPERTY(QObject* lyrics READ lyrics CONSTANT FINAL)
     Q_PROPERTY(bool devDropping READ devDropping NOTIFY devDroppingChanged FINAL)  // testing: show the drop-zone look
+    Q_PROPERTY(int batchTotal READ batchTotal NOTIFY batchChanged FINAL)         // folders to add one by one (0: not adding that way)
+    Q_PROPERTY(int batchPosition READ batchPosition NOTIFY batchChanged FINAL)   // the one in the editor now, from 1
+    Q_PROPERTY(QString zoomSource READ zoomSource NOTIFY zoomChanged FINAL)   // a cover or picture shown large (empty: none)
+    Q_PROPERTY(bool zoomRound READ zoomRound NOTIFY zoomChanged FINAL)
     Q_PROPERTY(QString popup READ popup NOTIFY popupChanged FINAL)  // "", "search" or "queue"
 public:
     enum Startup { Loading, NoLibraryYet, PathMissing, Ready, Failed };
@@ -97,6 +101,10 @@ public:
     QObject* lyrics() { return &m_lyrics; }
     Q_INVOKABLE void importShareFile(const QUrl& file);   // a *.smpl package: added to the library, what is there already is skipped
     QString popup() const { return m_popup; }
+    QString zoomSource() const { return m_zoomSource; }
+    int batchTotal() const { return m_batchActive ? static_cast<int>(m_batches.size()) : 0; }
+    int batchPosition() const { return m_batchActive ? m_batchIndex + 1 : 0; }
+    bool zoomRound() const { return m_zoomRound; }
     bool devDropping() const { return m_devDropping; }
     void setDevDropping(bool on)
     {
@@ -117,12 +125,16 @@ public:
     Q_INVOKABLE void selectFolder(const QUrl& folder);
     Q_INVOKABLE void setPopup(const QString& name);
     Q_INVOKABLE void closePopups() { setPopup(QString()); }
+    Q_INVOKABLE void openZoom(const QString& source, bool round);
+    Q_INVOKABLE void closeZoom() { openZoom(QString(), false); }
     // kind: PlayKind (0 artist, 1 hidden artist, 2 album, 3 playlist, 4 track)
     Q_INVOKABLE void play(int kind, qint64 id);
     // Library / search items: open a page or start playing, following the rules of the UI doc.
     Q_INVOKABLE void open(int pageKind, qint64 id, const QString& text = QString());
     // Starts an album (or playlist) at a given track: a click on a row of its table.
     Q_INVOKABLE void playFrom(int kind, qint64 id, int index);
+    Q_INVOKABLE void playTracks(int kind, qint64 id, const QVariantList& trackIds, int index);   // a playlist as the page lists it
+    Q_INVOKABLE void queueNext(qint64 trackId, int containerKind, qint64 containerId);   // "Add to queue" in the track menu
     // One write operation (OperationKind); the result arrives as a banner or a page change.
     // "Add as new playlist" in a track menu: opens the Add playlist window with that track in it (the name typed in the search box).
     Q_INVOKABLE void startPlaylistWithTrack(qint64 trackId, const QString& name);
@@ -137,11 +149,16 @@ public:
     Q_INVOKABLE void cancelMerge() { m_mergeEditor = nullptr; }
     // Music dropped on the middle window: opens the right window for it (UI doc p.29, 44) and starts reading the files.
     Q_INVOKABLE void dropFiles(const QVariantList& urls);
+    // A dropped folder with several albums in it is added album by album: the editor shows one at a time, with a counter.
+    Q_INVOKABLE void cancelEditor();      // the editor's Cancel: leaves it, and the next folder (if any) comes up
+    Q_INVOKABLE void cancelAllImports();  // ... and all the folders that wait
     Q_INVOKABLE void operate(int operation, qint64 a, qint64 b = 0, const QString& text = QString());
 
 signals:
     void startupChanged();
     void popupChanged();
+    void zoomChanged();
+    void batchChanged();
     void devDroppingChanged();
     void operationCreated(int token, qint64 id);
     void deleteConfirmation(int operation, qint64 id, const QString& title, const QString& text);
@@ -237,6 +254,19 @@ private:
     Startup m_startup = Loading;
     QString m_libraryPath;
     QString m_popup;
+    QString m_zoomSource;
+    // adding a dropped folder of albums one by one
+    QList<QStringList> m_batches;
+    int m_batchIndex = 0;
+    bool m_batchActive = false;
+    bool m_batchMoving = false;          // the page changes are ours: the queue is not given up
+    qint64 m_batchArtist = 0;            // the artist whose page the folder was dropped on
+    int m_planToken = 0;
+    QVariantList m_planUrls;
+    bool m_skipPlan = false;
+    void startBatch(int index);
+    void clearBatches();
+    bool m_zoomRound = false;
     bool m_everReady = false;
     bool m_devDropping = false;
 };

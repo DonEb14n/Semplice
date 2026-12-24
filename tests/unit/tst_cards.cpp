@@ -1,6 +1,8 @@
 #include "TestLibrary.h"
 
 #include "core/cards/CardQueries.h"
+#include "core/cards/TrackView.h"
+#include "core/db/AlbumRepo.h"
 
 using namespace semplice;
 using namespace semplice::testing;
@@ -17,6 +19,69 @@ class TstCards : public QObject {
     }
 
 private slots:
+    // 1.2: sort and filter of the tracks of a playlist
+    void aTrackRowKnowsTheTypeAndYearOfItsAlbum()
+    {
+        TestLibrary lib;
+        const ArtistId a = lib.artist(QStringLiteral("Band"));
+        const AlbumId single = lib.album(a, QStringLiteral("Hit"), 1, {}, {}, {2012, 1, 1});
+        AlbumPatch toSingle;
+        toSingle.type = AlbumType::Single;
+        QVERIFY(lib.service->updateAlbum(single, toSingle).ok());
+        const TrackId t = AlbumRepo(*lib.db).tracks(single).value().first();
+        const TrackRow row = CardQueries(*lib.db).track(t).value();
+        QCOMPARE(row.albumType, static_cast<int>(AlbumType::Single));
+        QCOMPARE(row.year, 2012);
+    }
+
+    void theViewOfATrackListSortsAndFilters()
+    {
+        auto row = [](int position, const QString& title, const QString& artist, AlbumType type, int year) {
+            TrackRow r;
+            r.id = position;
+            r.position = position;
+            r.title = title;
+            r.artists = {{1, artist, false, {}}};
+            r.albumType = static_cast<int>(type);
+            r.year = year;
+            return r;
+        };
+        const QList<TrackRow> rows{row(1, QStringLiteral("Beta"), QStringLiteral("Zed"), AlbumType::Album, 2010),
+                                   row(2, QStringLiteral("alpha"), QStringLiteral("Yan"), AlbumType::Single, 2020),
+                                   row(3, QStringLiteral("Gamma"), QStringLiteral("Xi"), AlbumType::Live, 0),
+                                   row(4, QStringLiteral("Delta"), QStringLiteral("Yan"), AlbumType::Album, 2015)};
+        auto ids = [&](const TrackViewSettings& s) {
+            QList<qint64> out;
+            for (int i : arrangeTracks(rows, s))
+                out << rows.at(i).id;
+            return out;
+        };
+        TrackViewSettings s;
+        QVERIFY(s.isDefault());
+        QCOMPARE(ids(s), (QList<qint64>{1, 2, 3, 4}));                 // the order of the playlist
+        s.sortDown = false;
+        QCOMPARE(ids(s), (QList<qint64>{4, 3, 2, 1}));
+        s = {};
+        s.sortKey = TrackViewSettings::Alphabetical;
+        QCOMPARE(ids(s), (QList<qint64>{2, 1, 4, 3}));                 // alpha, Beta, Delta, Gamma (case does not matter)
+        s.sortDown = false;
+        QCOMPARE(ids(s), (QList<qint64>{3, 4, 1, 2}));
+        s = {};
+        s.sortKey = TrackViewSettings::Artist;
+        QCOMPARE(ids(s), (QList<qint64>{3, 2, 4, 1}));                 // Xi, Yan (alpha, Delta by title), Zed
+        s = {};
+        s.sortKey = TrackViewSettings::Year;
+        QCOMPARE(ids(s), (QList<qint64>{2, 4, 1, 3}));                 // newest first, the one without a year last
+        s.sortDown = false;
+        QCOMPARE(ids(s), (QList<qint64>{1, 4, 2, 3}));                 // oldest first, still last without a year
+        s = {};
+        s.typeMask = 1u << static_cast<int>(AlbumType::Album);
+        QVERIFY(!s.isDefault());
+        QCOMPARE(ids(s), (QList<qint64>{1, 4}));
+        s.typeMask = 0;                                                // nothing ticked is shown as everything (as in the library)
+        QCOMPARE(ids(s), (QList<qint64>{1, 2, 3, 4}));
+    }
+
     void anArtistCardCountsTypesAndShowsOnlyNonEmptyCarousels()
     {
         TestLibrary lib;

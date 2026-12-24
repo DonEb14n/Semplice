@@ -27,6 +27,7 @@ struct QueueTrack {
     // that container is what Recently Played registers (each album separately). 0 = use the group origin.
     qint64 sourceId = 0;
     ContainerKind sourceKind = ContainerKind::Album;
+    bool queued = false;   // put in by hand ("Add to queue"): plays right after the track that plays, in the order they were added
     bool operator==(const QueueTrack&) const = default;
 };
 

@@ -259,6 +259,8 @@ Panel {
             round: false
             letter: ""
             source: panel.player.coverUrl
+            clickable: source.length > 0
+            onActivated: panel.app.openZoom(source, false)
         }
     }
 }

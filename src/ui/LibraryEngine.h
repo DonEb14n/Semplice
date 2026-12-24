@@ -118,6 +118,7 @@ public slots:
     // Editors (UI doc p.31-47). The scan lives in the engine until clearScan(); rows refer to it by index.
     void clearScan();
     void scanFiles(int token, const QStringList& paths, qint64 preselectedArtist, bool reset);
+    void planImport(int token, const QStringList& paths);   // what was dropped, cut into the albums / playlists to add one by one
     // Saves what an editor window holds; `command` is described in LibraryEngineEditors.cpp.
     void saveEntity(int token, const QVariantMap& command);
 
@@ -160,6 +161,7 @@ signals:
     void pickerReady(const QList<semplice::ListRow>& rows, int token);
     void operationFinished(const semplice::OperationResult& result);
     void scanReady(const semplice::ScanSummary& summary);
+    void importPlanReady(int token, const QVariantList& batches);   // each item a QStringList of files
     void importProgress(int token, const QString& phase, qint64 done, qint64 total);
     void libraryChanged(const semplice::ChangeSet& changes);
 

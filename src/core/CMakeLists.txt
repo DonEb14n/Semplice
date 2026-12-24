@@ -48,6 +48,8 @@ add_library(semplice_core STATIC
     browse/PlayRequestBuilder.h
     cards/CardQueries.h
     cards/CardQueries.cpp
+    cards/TrackView.h
+    cards/TrackView.cpp
     home/Greeting.h
     home/Greeting.cpp
     home/CategoryTypes.h
@@ -71,6 +73,10 @@ add_library(semplice_core STATIC
     playback/LibraryPlayback.cpp
     services/ImportService.h
     services/ImportService.cpp
+    services/ImportBatches.h
+    services/ImportBatches.cpp
+    update/UpdateCheck.h
+    update/UpdateCheck.cpp
     services/Maintenance.h
     services/Maintenance.cpp
     services/RescanService.h

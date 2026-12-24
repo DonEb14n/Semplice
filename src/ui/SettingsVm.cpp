@@ -1,6 +1,10 @@
 #include "ui/SettingsVm.h"
 
+#include "core/update/UpdateCheck.h"
+#include "platform/UpdateChecker.h"
+
 #include <QCoreApplication>
+#include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
 #include <QGuiApplication>
@@ -15,10 +19,13 @@ SettingsVm::SettingsVm(ISettings& settings, QObject* parent)
 {
     reload();
     loadLayout();
+    loadUpdateState();
     // "System": follow Windows when its colour scheme changes
     if (QGuiApplication::instance())
         connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, &SettingsVm::changed);
 }
+
+SettingsVm::~SettingsVm() = default;
 
 QVariantList SettingsVm::languages() const
 {
@@ -187,6 +194,91 @@ namespace {
 // It is not a secret. (Empty would leave the Discord switch in the settings disabled.)
 const QString kDiscordApplicationId = QStringLiteral("1578095814692048926");
 }  // namespace
+
+// ------------------------------------------------------------------------------------------ updates
+
+bool SettingsVm::updateCheckEnabled() const
+{
+    return m_settings.uiValue(QStringLiteral("update/enabled"), QStringLiteral("1")) == QLatin1String("1");
+}
+
+void SettingsVm::setUpdateCheckEnabled(bool enabled)
+{
+    if (enabled == updateCheckEnabled())
+        return;
+    m_settings.setUiValue(QStringLiteral("update/enabled"), enabled ? QStringLiteral("1") : QStringLiteral("0"));
+    emit updateChanged();
+}
+
+// what the last answer was is kept, so that the dot on the settings button is there at once at the next start
+void SettingsVm::loadUpdateState()
+{
+    m_latestVersion = m_settings.uiValue(QStringLiteral("update/latest"), QString());
+    m_releaseUrl = m_settings.uiValue(QStringLiteral("update/url"), QString());
+    m_updateAvailable = isNewer(m_latestVersion, QCoreApplication::applicationVersion());
+}
+
+QString SettingsVm::updateStatus() const
+{
+    if (m_updateChecking)
+        return tr("Checking...");
+    if (m_updateAvailable)
+        return tr("Version %1 is available.").arg(m_latestVersion);
+    if (m_updateFailed)
+        return tr("Could not reach GitHub. Are you online?");
+    if (m_updateUpToDate)
+        return tr("You have the latest version.");
+    return {};
+}
+
+void SettingsVm::checkForUpdatesIfDue()
+{
+    if (!updateCheckEnabled() || !licenseAccepted())   // nothing leaves the computer before the license is accepted
+        return;
+    const qint64 last = m_settings.uiValue(QStringLiteral("update/lastCheck"), QStringLiteral("0")).toLongLong();
+    if (updateCheckDue(last, QDateTime::currentMSecsSinceEpoch()))
+        startUpdateCheck(false);
+}
+
+void SettingsVm::checkForUpdates()
+{
+    startUpdateCheck(true);
+}
+
+void SettingsVm::startUpdateCheck(bool manual)
+{
+    if (m_updateChecking)
+        return;
+    if (!m_updates) {
+        m_updates = std::make_unique<platform::UpdateChecker>();
+        connect(m_updates.get(), &platform::UpdateChecker::finished, this, [this](bool ok, const QString& version, const QString& url) {
+            m_updateChecking = false;
+            // a daily check that gets no answer stays quiet (it is tried again at the next start); only the button in the settings complains
+            m_updateFailed = !ok && m_manualCheck;
+            if (ok) {
+                m_latestVersion = version;
+                m_releaseUrl = url;
+                m_updateAvailable = isNewer(version, QCoreApplication::applicationVersion());
+                m_updateUpToDate = !m_updateAvailable;
+                m_settings.setUiValue(QStringLiteral("update/latest"), version);
+                m_settings.setUiValue(QStringLiteral("update/url"), url);
+                m_settings.setUiValue(QStringLiteral("update/lastCheck"), QString::number(QDateTime::currentMSecsSinceEpoch()));
+            }
+            emit updateChanged();
+        });
+    }
+    m_manualCheck = manual;
+    m_updateChecking = true;
+    m_updateFailed = false;
+    m_updateUpToDate = false;
+    emit updateChanged();
+    m_updates->check(QCoreApplication::applicationVersion());
+}
+
+void SettingsVm::openReleasePage() const
+{
+    QDesktopServices::openUrl(QUrl(m_releaseUrl.isEmpty() ? officialSite().toString() + QStringLiteral("/releases") : m_releaseUrl));
+}
 
 QString SettingsVm::discordApplicationId() const
 {

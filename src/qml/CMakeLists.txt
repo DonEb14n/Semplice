@@ -35,6 +35,8 @@ qt_add_qml_module(semplice_qml
         components/NowPlayingBars.qml
         panels/FullPlayer.qml
         components/TrackMenuHost.qml
+        components/TrackViewMenu.qml
+        components/ZoomOverlay.qml
         components/TrackRowEditor.qml
         components/ArtistLinks.qml
         pages/ArtistPage.qml

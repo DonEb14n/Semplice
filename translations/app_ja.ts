@@ -4,17 +4,17 @@
 <context>
     <name>AlbumPage</name>
     <message>
-        <location filename="../src/qml/pages/AlbumPage.qml" line="79"/>
+        <location filename="../src/qml/pages/AlbumPage.qml" line="81"/>
         <source>Play</source>
         <translation>再生</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/AlbumPage.qml" line="88"/>
+        <location filename="../src/qml/pages/AlbumPage.qml" line="90"/>
         <source>Share</source>
         <translation>共有</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/AlbumPage.qml" line="96"/>
+        <location filename="../src/qml/pages/AlbumPage.qml" line="98"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
@@ -30,32 +30,32 @@
 <context>
     <name>ArtistPage</name>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="43"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="45"/>
         <source>Artist</source>
         <translation>アーティスト</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="43"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="45"/>
         <source>Hidden Artist</source>
         <translation>非表示のアーティスト</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="68"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="70"/>
         <source>Play</source>
         <translation>再生</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="77"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="79"/>
         <source>Share</source>
         <translation>共有</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="85"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="87"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="92"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="94"/>
         <source>Add to Discography</source>
         <translation>ディスコグラフィに追加</translation>
     </message>
@@ -320,7 +320,7 @@
     </message>
     <message>
         <location filename="../src/qml/pages/EditorPage.qml" line="549"/>
-        <location filename="../src/qml/pages/EditorPage.qml" line="573"/>
+        <location filename="../src/qml/pages/EditorPage.qml" line="591"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -330,7 +330,17 @@
         <translation>削除</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/EditorPage.qml" line="582"/>
+        <location filename="../src/qml/pages/EditorPage.qml" line="574"/>
+        <source>Adding %1 of %2</source>
+        <translation>%2 件中 %1 件目を追加中</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/EditorPage.qml" line="579"/>
+        <source>Cancel all</source>
+        <translation>すべてキャンセル</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/EditorPage.qml" line="600"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -464,12 +474,12 @@
 <context>
     <name>HomePage</name>
     <message>
-        <location filename="../src/qml/pages/HomePage.qml" line="73"/>
+        <location filename="../src/qml/pages/HomePage.qml" line="79"/>
         <source>Recently Played</source>
         <translation>最近再生</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/HomePage.qml" line="76"/>
+        <location filename="../src/qml/pages/HomePage.qml" line="82"/>
         <source>Albums and playlists you play appear here.</source>
         <translation>再生したアルバムとプレイリストがここに表示されます。</translation>
     </message>
@@ -501,57 +511,62 @@
         <translation>進む</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="142"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="143"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="177"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="143"/>
+        <source>Settings - a new version is available</source>
+        <translation>設定 - 新しいバージョンがあります</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="189"/>
         <source>Shuffle</source>
         <translation>シャッフル</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="187"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="199"/>
         <source>Previous</source>
         <translation>前へ</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="196"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="208"/>
         <source>Pause</source>
         <translation>一時停止</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="196"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="208"/>
         <source>Play</source>
         <translation>再生</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="206"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="218"/>
         <source>Next</source>
         <translation>次へ</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="215"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="227"/>
         <source>Repeat: off</source>
         <translation>リピート：オフ</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="215"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="227"/>
         <source>Repeat: all</source>
         <translation>リピート：すべて</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="215"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="227"/>
         <source>Repeat: current track</source>
         <translation>リピート：現在の曲</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="265"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="277"/>
         <source>Mute</source>
         <translation>ミュート</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="265"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="277"/>
         <source>Unmute</source>
         <translation>ミュート解除</translation>
     </message>
@@ -560,7 +575,7 @@
         <translation type="vanished">プレーヤーを展開</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="283"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="295"/>
         <source>Queue</source>
         <translation>キュー</translation>
     </message>
@@ -906,7 +921,7 @@
         <translation type="vanished">ここにあなたの音楽が表示されます。</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/MiddleHost.qml" line="107"/>
+        <location filename="../src/qml/panels/MiddleHost.qml" line="109"/>
         <source>This page is not available yet (#%1).</source>
         <translation>このページはまだ利用できません (#%1)。</translation>
     </message>
@@ -990,24 +1005,34 @@
 <context>
     <name>PlaylistPage</name>
     <message>
-        <location filename="../src/qml/pages/PlaylistPage.qml" line="40"/>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="48"/>
         <source>Playlist</source>
         <translation>プレイリスト</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/PlaylistPage.qml" line="51"/>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="60"/>
         <source>Play</source>
         <translation>再生</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/PlaylistPage.qml" line="59"/>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="71"/>
+        <source>Sort and filter</source>
+        <translation>並べ替えと絞り込み</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="85"/>
         <source>Share</source>
         <translation>共有</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/PlaylistPage.qml" line="66"/>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="92"/>
         <source>Edit</source>
         <translation>編集</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="105"/>
+        <source>No track fits the filter.</source>
+        <translation>絞り込みに合う曲がありません。</translation>
     </message>
     <message>
         <source>Title</source>
@@ -1162,7 +1187,7 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="216"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="349"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="387"/>
         <source>Window placement</source>
         <translation>ウィンドウの配置</translation>
     </message>
@@ -1193,8 +1218,8 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="253"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="316"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="365"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="354"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="403"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -1210,9 +1235,9 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="259"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="283"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="287"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="293"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="321"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="325"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="331"/>
         <source>Open</source>
         <translation>開く</translation>
     </message>
@@ -1233,11 +1258,13 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="267"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="284"/>
         <source>On</source>
         <translation>オン</translation>
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="267"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="284"/>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
@@ -1248,11 +1275,41 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="280"/>
+        <source>Updates</source>
+        <translation>アップデート</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="282"/>
+        <source>Check every day</source>
+        <translation>毎日確認する</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="289"/>
+        <source>New version</source>
+        <translation>新しいバージョン</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="292"/>
+        <source>Open GitHub</source>
+        <translation>GitHub を開く</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="296"/>
+        <source>Check now</source>
+        <translation>今すぐ確認</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="312"/>
+        <source>Once a day, when Semplice starts, it asks GitHub whether a newer version is out. It never downloads or installs anything by itself. GitHub sees your IP address, like any website you visit.</source>
+        <translation>Semplice は 1 日 1 回、起動時に GitHub へ新しいバージョンがあるか問い合わせます。自分でダウンロードやインストールをすることはありません。GitHub には、他のサイトと同じようにお使いの IP アドレスが見えます。</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="318"/>
         <source>About</source>
         <translation>このアプリについて</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="282"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="320"/>
         <source>GitHub</source>
         <translation>GitHub</translation>
     </message>
@@ -1261,28 +1318,28 @@
         <translation type="vanished">公式サイト</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="286"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="324"/>
         <source>License</source>
         <translation>ライセンス</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="290"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="328"/>
         <source>Support</source>
         <translation>サポート</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="292"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="330"/>
         <source>Patreon</source>
         <translation>Patreon</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="305"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="343"/>
         <source>Version: %1</source>
         <translation>バージョン：%1</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="324"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="373"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="362"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="411"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -1423,12 +1480,12 @@
 <context>
     <name>TrackMenuHost</name>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="20"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="21"/>
         <source>Add to playlist</source>
         <translation>プレイリストに追加</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="21"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="22"/>
         <source>Add to album</source>
         <translation>アルバムに追加</translation>
     </message>
@@ -1437,22 +1494,27 @@
         <translation type="vanished">ディスコグラフィに追加</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="22"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="20"/>
+        <source>Add to queue</source>
+        <translation>キューに追加</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="23"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="23"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="24"/>
         <source>Remove</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="24"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="25"/>
         <source>Delete</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="48"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="50"/>
         <source>Add as new playlist</source>
         <translation>新しいプレイリストとして追加</translation>
     </message>
@@ -1509,6 +1571,104 @@
         <location filename="../src/qml/components/TrackTableHeader.qml" line="30"/>
         <source>Time</source>
         <translation>時間</translation>
+    </message>
+</context>
+<context>
+    <name>TrackViewMenu</name>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="23"/>
+        <source>Sort</source>
+        <translation>並べ替え</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="30"/>
+        <source>As in the playlist</source>
+        <translation>プレイリストの順</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="30"/>
+        <source>Newest year first</source>
+        <translation>新しい年が先</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="30"/>
+        <source>A to Z</source>
+        <translation>A から Z</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="39"/>
+        <source>Backwards</source>
+        <translation>逆順</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="39"/>
+        <source>Oldest year first</source>
+        <translation>古い年が先</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="39"/>
+        <source>Z to A</source>
+        <translation>Z から A</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="44"/>
+        <source>Playlist order</source>
+        <translation>プレイリストの順序</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="44"/>
+        <source>Alphabetical</source>
+        <translation>アルファベット順</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="45"/>
+        <source>Artist</source>
+        <translation>アーティスト</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="45"/>
+        <source>Year</source>
+        <translation>年</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="57"/>
+        <source>Filter</source>
+        <translation>フィルター</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="59"/>
+        <source>Album</source>
+        <translation>アルバム</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="59"/>
+        <source>Single</source>
+        <translation>シングル</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="60"/>
+        <source>EP</source>
+        <translation>EP</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="60"/>
+        <source>Live</source>
+        <translation>ライブ</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="61"/>
+        <source>Compilation</source>
+        <translation>コンピレーション</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="61"/>
+        <source>Other</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="73"/>
+        <source>Reset</source>
+        <translation>リセット</translation>
     </message>
 </context>
 <context>
@@ -1690,12 +1850,12 @@
 <context>
     <name>semplice::AlbumCardVm</name>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="257"/>
+        <location filename="../src/ui/CardVms.cpp" line="310"/>
         <source>Unsorted tracks</source>
         <translation>未整理のトラック</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/CardVms.cpp" line="271"/>
+        <location filename="../src/ui/CardVms.cpp" line="324"/>
         <source>%n song(s)</source>
         <translation>
             <numerusform>%n 曲</numerusform>
@@ -1723,37 +1883,37 @@
 <context>
     <name>semplice::ArtistCardVm</name>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="208"/>
+        <location filename="../src/ui/CardVms.cpp" line="261"/>
         <source>Albums</source>
         <translation>アルバム</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="209"/>
+        <location filename="../src/ui/CardVms.cpp" line="262"/>
         <source>Singles</source>
         <translation>シングル</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="210"/>
+        <location filename="../src/ui/CardVms.cpp" line="263"/>
         <source>EP&apos;s</source>
         <translation>EP</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="211"/>
+        <location filename="../src/ui/CardVms.cpp" line="264"/>
         <source>Live</source>
         <translation>ライブ</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="212"/>
+        <location filename="../src/ui/CardVms.cpp" line="265"/>
         <source>Compilations</source>
         <translation>コンピレーション</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="213"/>
+        <location filename="../src/ui/CardVms.cpp" line="266"/>
         <source>Other</source>
         <translation>その他</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="222"/>
+        <location filename="../src/ui/CardVms.cpp" line="275"/>
         <source>Unsorted tracks</source>
         <translation>未整理のトラック</translation>
     </message>
@@ -1761,7 +1921,7 @@
 <context>
     <name>semplice::BannerVm</name>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="34"/>
+        <location filename="../src/ui/BannerVm.cpp" line="36"/>
         <source>%n track(s) could not be played and were skipped.</source>
         <translation>
             <numerusform>%n 曲を再生できなかったためスキップしました。</numerusform>
@@ -1817,80 +1977,90 @@
         <translation>歌詞</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="36"/>
+        <location filename="../src/ui/BannerVm.cpp" line="29"/>
+        <source>Queue</source>
+        <translation>キュー</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/BannerVm.cpp" line="38"/>
+        <source>This track will play next.</source>
+        <translation>この曲を次に再生します。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/BannerVm.cpp" line="40"/>
         <source>The selected directory is not empty.</source>
         <translation>選択したフォルダは空ではありません。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="38"/>
+        <location filename="../src/ui/BannerVm.cpp" line="42"/>
         <source>This folder does not exist any more.</source>
         <translation>このフォルダはもう存在しません。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="40"/>
+        <location filename="../src/ui/BannerVm.cpp" line="44"/>
         <source>This library was created by a newer version of Semplice. Please update the app.</source>
         <translation>このライブラリは新しいバージョンの Semplice で作成されました。アプリを更新してください。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="42"/>
+        <location filename="../src/ui/BannerVm.cpp" line="46"/>
         <source>The library could not be opened. Error %1</source>
         <translation>ライブラリを開けませんでした。エラー %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="44"/>
+        <location filename="../src/ui/BannerVm.cpp" line="48"/>
         <source>An operation that was interrupted last time has been completed.</source>
         <translation>前回中断された操作が完了しました。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="46"/>
+        <location filename="../src/ui/BannerVm.cpp" line="50"/>
         <source>This item could not be played.</source>
         <translation>この項目を再生できませんでした。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="48"/>
+        <location filename="../src/ui/BannerVm.cpp" line="52"/>
         <source>%n new file(s) were found and added to a new playlist.</source>
         <translation>
             <numerusform>%n 個の新しいファイルが見つかり、新しいプレイリストに追加されました。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="48"/>
+        <location filename="../src/ui/BannerVm.cpp" line="52"/>
         <source>The library is up to date.</source>
         <translation>ライブラリは最新です。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="50"/>
+        <location filename="../src/ui/BannerVm.cpp" line="54"/>
         <source>The timed lyrics were saved into the file.</source>
         <translation>タイミング付きの歌詞をファイルに保存しました。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="52"/>
+        <location filename="../src/ui/BannerVm.cpp" line="56"/>
         <source>The lyrics could not be saved. Error %1</source>
         <translation>歌詞を保存できませんでした。エラー %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="54"/>
+        <location filename="../src/ui/BannerVm.cpp" line="58"/>
         <source>%n track(s) were added from the shared file.</source>
         <translation>
             <numerusform>共有ファイルから %n 曲を追加しました。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="56"/>
+        <location filename="../src/ui/BannerVm.cpp" line="60"/>
         <source>Lyric timing was added to %n track(s) you already had.</source>
         <translation>
             <numerusform>すでにあった %n 曲に歌詞のタイミングを追加しました。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="58"/>
+        <location filename="../src/ui/BannerVm.cpp" line="62"/>
         <source>Lyric timing could not be added to %n track(s). Import the file again to retry.</source>
         <translation>
             <numerusform>%n 曲に歌詞のタイミングを追加できませんでした。もう一度ファイルを取り込んでください。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="60"/>
+        <location filename="../src/ui/BannerVm.cpp" line="64"/>
         <source>Added from the shared file, using songs you already had.</source>
         <translation>共有ファイルから追加しました（すでにある曲を使っています）。</translation>
     </message>
@@ -1901,52 +2071,52 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="62"/>
+        <location filename="../src/ui/BannerVm.cpp" line="66"/>
         <source>Everything in this file is already in your library.</source>
         <translation>このファイルの内容はすべてライブラリにあります。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="64"/>
+        <location filename="../src/ui/BannerVm.cpp" line="68"/>
         <source>The file was saved.</source>
         <translation>ファイルを保存しました。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="66"/>
+        <location filename="../src/ui/BannerVm.cpp" line="70"/>
         <source>The file could not be created. Error %1</source>
         <translation>ファイルを作成できませんでした。エラー %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="68"/>
+        <location filename="../src/ui/BannerVm.cpp" line="72"/>
         <source>This file could not be imported. It may be damaged or made by a newer version. Error %1</source>
         <translation>このファイルをインポートできませんでした。破損しているか、新しいバージョンで作成された可能性があります。エラー %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="70"/>
+        <location filename="../src/ui/BannerVm.cpp" line="74"/>
         <source>Many files are missing, so nothing was removed. Is the drive connected?</source>
         <translation>多くのファイルが見つからないため、何も削除されませんでした。ドライブは接続されていますか？</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="72"/>
+        <location filename="../src/ui/BannerVm.cpp" line="76"/>
         <source>Unable to add the artist/album/playlist. It already exists.</source>
         <translation>アーティスト/アルバム/プレイリストを追加できません。すでに存在します。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="74"/>
+        <location filename="../src/ui/BannerVm.cpp" line="78"/>
         <source>This operation is not possible: the track exists nowhere else.</source>
         <translation>この操作はできません。このトラックは他のどこにもありません。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="76"/>
+        <location filename="../src/ui/BannerVm.cpp" line="80"/>
         <source>Something went wrong when you tried to edit this artist/playlist/album. Most likely, some fields are filled in incorrectly or not filled in at all.</source>
         <translation>このアーティスト/プレイリスト/アルバムの編集中に問題が発生しました。入力が正しくない、または未入力の項目がある可能性があります。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="77"/>
+        <location filename="../src/ui/BannerVm.cpp" line="81"/>
         <source>Something went wrong.</source>
         <translation>問題が発生しました。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="28"/>
+        <location filename="../src/ui/BannerVm.cpp" line="30"/>
         <source>Error %1</source>
         <translation>エラー %1</translation>
     </message>
@@ -2092,7 +2262,7 @@
 <context>
     <name>semplice::PlaylistCardVm</name>
     <message numerus="yes">
-        <location filename="../src/ui/CardVms.cpp" line="308"/>
+        <location filename="../src/ui/CardVms.cpp" line="363"/>
         <source>%n song(s)</source>
         <translation>
             <numerusform>%n 曲</numerusform>
@@ -2102,20 +2272,40 @@
 <context>
     <name>semplice::SettingsVm</name>
     <message>
-        <location filename="../src/ui/SettingsVm.cpp" line="42"/>
-        <location filename="../src/ui/SettingsVm.cpp" line="52"/>
+        <location filename="../src/ui/SettingsVm.cpp" line="49"/>
+        <location filename="../src/ui/SettingsVm.cpp" line="59"/>
         <source>True White</source>
         <translation>トゥルーホワイト</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsVm.cpp" line="43"/>
+        <location filename="../src/ui/SettingsVm.cpp" line="50"/>
         <source>Dark</source>
         <translation>ダーク</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsVm.cpp" line="44"/>
+        <location filename="../src/ui/SettingsVm.cpp" line="51"/>
         <source>System</source>
         <translation>システム設定に従う</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsVm.cpp" line="224"/>
+        <source>Checking...</source>
+        <translation>確認中...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsVm.cpp" line="226"/>
+        <source>Version %1 is available.</source>
+        <translation>バージョン %1 が利用できます。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsVm.cpp" line="228"/>
+        <source>Could not reach GitHub. Are you online?</source>
+        <translation>GitHub に接続できませんでした。インターネットに接続していますか？</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsVm.cpp" line="230"/>
+        <source>You have the latest version.</source>
+        <translation>最新バージョンをお使いです。</translation>
     </message>
 </context>
 <context>

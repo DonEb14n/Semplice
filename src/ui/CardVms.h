@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/cards/CardQueries.h"
+#include "core/cards/TrackView.h"
 #include "core/tags/GenreVocabulary.h"
 #include "ui/HomeVm.h"
 #include "ui/LibraryEngine.h"
@@ -23,6 +24,11 @@ QStringList tagDisplayNames(const QStringList& keys, const GenreVocabulary* genr
 class TrackTableModel : public QAbstractListModel {
     Q_OBJECT
     Q_PROPERTY(int count READ count NOTIFY countChanged FINAL)
+    Q_PROPERTY(int total READ total NOTIFY countChanged FINAL)             // all the tracks, also those the filter hides
+    Q_PROPERTY(int sortKey READ sortKey NOTIFY viewChanged FINAL)           // TrackViewSettings::SortKey
+    Q_PROPERTY(bool sortDown READ sortDown NOTIFY viewChanged FINAL)
+    Q_PROPERTY(int typeMask READ typeMask NOTIFY viewChanged FINAL)         // album types that are shown (bit per AlbumType)
+    Q_PROPERTY(bool viewActive READ viewActive NOTIFY viewChanged FINAL)    // sorted or filtered away from the default
 public:
     enum Role {
         TrackIdRole = Qt::UserRole + 1, PositionRole, TitleRole, ArtistRole, ArtistIdRole, AlbumRole, AlbumIdRole,
@@ -30,19 +36,34 @@ public:
     };
     explicit TrackTableModel(QObject* parent = nullptr) : QAbstractListModel(parent) {}
 
-    int rowCount(const QModelIndex& parent = {}) const override { return parent.isValid() ? 0 : static_cast<int>(m_rows.size()); }
+    int rowCount(const QModelIndex& parent = {}) const override { return parent.isValid() ? 0 : static_cast<int>(m_shown.size()); }
     QVariant data(const QModelIndex& index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
-    int count() const { return static_cast<int>(m_rows.size()); }
+    int count() const { return static_cast<int>(m_shown.size()); }
+    int total() const { return static_cast<int>(m_all.size()); }
     void setRows(QList<TrackRow> rows, const QString& libraryRoot);
-    const QList<TrackRow>& rows() const { return m_rows; }
-    Q_INVOKABLE qint64 trackAt(int row) const { return row >= 0 && row < m_rows.size() ? m_rows.at(row).id : 0; }
+    Q_INVOKABLE qint64 trackAt(int row) const { return row >= 0 && row < m_shown.size() ? m_all.at(m_shown.at(row)).id : 0; }
+    Q_INVOKABLE QVariantList shownTrackIds() const;   // the tracks as they are listed now (to play them in that order)
+
+    // ---- sort and filter (the playlist page)
+    int sortKey() const { return m_view.sortKey; }
+    bool sortDown() const { return m_view.sortDown; }
+    int typeMask() const { return static_cast<int>(m_view.typeMask); }
+    bool viewActive() const { return !m_view.isDefault(); }
+    Q_INVOKABLE void chooseSort(int key);          // another key starts in its first direction
+    Q_INVOKABLE void setSortDown(bool down);
+    Q_INVOKABLE void toggleType(int albumType);    // hiding every type shows all again
+    Q_INVOKABLE void resetView();
 
 signals:
     void countChanged();
+    void viewChanged();
 
 private:
-    QList<TrackRow> m_rows;
+    void rearrange();
+    QList<TrackRow> m_all;
+    QList<int> m_shown;           // indexes into m_all: what is listed, in order
+    TrackViewSettings m_view;
     QString m_root;
 };
 

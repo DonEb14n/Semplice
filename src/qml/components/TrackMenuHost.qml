@@ -17,6 +17,7 @@ Item {
         host.row = modelRow
         menu.parent = anchorItem
         menu.entries = [
+            { "label": qsTr("Add to queue"), "id": "queue" },
             { "label": qsTr("Add to playlist"), "id": "playlist" },
             { "label": qsTr("Add to album"), "id": "album" },
             { "label": qsTr("Edit"), "id": "edit" },
@@ -31,7 +32,8 @@ Item {
         y: parent ? parent.height : 0
         x: parent ? parent.width - width : 0
         onChosen: (id) => {
-            if (id === "playlist") playlistPicker.openAt(menu.parent)
+            if (id === "queue") host.app.queueNext(host.row.trackId, host.container === "album" ? 0 : 1, host.containerId)
+            else if (id === "playlist") playlistPicker.openAt(menu.parent)
             else if (id === "album") albumPicker.openAt(menu.parent)
             else if (id === "discography") artistPicker.openAt(menu.parent)
             else if (id === "edit") host.app.editTrack(host.row.trackId)

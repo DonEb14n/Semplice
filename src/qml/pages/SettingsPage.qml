@@ -277,6 +277,44 @@ Item {
                 font.pixelSize: Theme.fontCaption
             }
 
+            SectionTitle { text: qsTr("Updates") }
+            SettingRow {
+                label: qsTr("Check every day")
+                PillButton {
+                    text: page.st.updateCheckEnabled ? qsTr("On") : qsTr("Off")
+                    onClicked: page.st.updateCheckEnabled = !page.st.updateCheckEnabled
+                }
+            }
+            SettingRow {
+                label: qsTr("New version")
+                PillButton {
+                    visible: page.st.updateAvailable
+                    text: qsTr("Open GitHub")
+                    onClicked: page.st.openReleasePage()
+                }
+                PillButton {
+                    text: qsTr("Check now")
+                    active: !page.st.updateChecking
+                    onClicked: page.st.checkForUpdates()
+                }
+            }
+            Text {
+                visible: page.st.updateStatus.length > 0
+                width: parent.width
+                text: page.st.updateStatus
+                wrapMode: Text.WordWrap
+                color: page.st.updateAvailable ? Theme.text : Theme.textSecondary
+                font.pixelSize: Theme.fontBody
+                font.weight: page.st.updateAvailable ? Font.Bold : Font.Normal
+            }
+            Text {
+                width: parent.width
+                text: qsTr("Once a day, when Semplice starts, it asks GitHub whether a newer version is out. It never downloads or installs anything by itself. GitHub sees your IP address, like any website you visit.")
+                wrapMode: Text.WordWrap
+                color: Theme.textSecondary
+                font.pixelSize: Theme.fontCaption
+            }
+
             SectionTitle { text: qsTr("About") }
             SettingRow {
                 label: qsTr("GitHub")

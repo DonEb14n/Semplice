@@ -168,6 +168,15 @@ private slots:
         QCOMPARE(pr.groups.first().origin.title, QStringLiteral("Mix"));
         QCOMPARE(pr.groups.first().tracks.size(), 2);
 
+        // the playlist as it is shown (sorted / filtered): only its own tracks, in the order given
+        const PlayRequest vr = builder.playlistView(p, {lib.trackAt(p, 2), lib.trackAt(album, 1), lib.trackAt(p, 1)}).value();
+        QCOMPARE(vr.groups.first().origin.kind, OriginKind::Playlist);
+        QCOMPARE(vr.groups.first().origin.title, QStringLiteral("Mix"));
+        QCOMPARE(vr.groups.first().tracks.size(), 2);
+        QCOMPARE(vr.groups.first().tracks.first().track, lib.trackAt(p, 2));
+        QCOMPARE(vr.afterEnd, AfterEnd::Stop);
+        QVERIFY(!builder.playlistView(PlaylistId(999), {}).ok());
+
         const PlayRequest sr = builder.singleTrack(lib.trackAt(album, 2)).value();
         QCOMPARE(sr.afterEnd, AfterEnd::Stop);  // search never starts the endless stream
         QCOMPARE(sr.groups.first().tracks.size(), 1);

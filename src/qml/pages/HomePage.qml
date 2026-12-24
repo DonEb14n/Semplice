@@ -61,12 +61,18 @@ Item {
         model: page.home.categories
         spacing: Theme.space2
         ScrollBar.vertical: ScrollBar {}
+        // The page opens at its top. The carousel of "Recently Played" arrives a moment after the page and makes the header taller; the
+        // view would stay where it was and so be scrolled down by that much, hiding the carousel. Until the user scrolls (or a remembered
+        // position is put back, see MiddleHost) the view keeps to the top.
+        property bool followTop: true
+        onMovementStarted: followTop = false
 
         // "Recently Played" is always there and always first, also while it is empty
         header: Item {
             width: list.width
             visible: page.home.loaded && page.home.hasContent
             height: visible ? (recentSection.height + Theme.space2) : 0
+            onHeightChanged: if (list.followTop) Qt.callLater(list.positionViewAtBeginning)
             Section {
                 id: recentSection
                 y: Theme.space2

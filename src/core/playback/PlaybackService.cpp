@@ -70,6 +70,7 @@ void PlaybackService::restore()
     auto restored = PlayQueue::fromJson(saved.value(QStringLiteral("queue")).toObject());
     if (!restored)
         return;
+    restored->adoptRandomnessOf(m_queue);
     m_queue = std::move(*restored);
 
     QSet<TrackId> missing;
@@ -335,6 +336,15 @@ bool PlaybackService::playAt(int group, int index)
     if (!m_queue.jumpTo(group, index))
         return false;
     loadCurrent(true);
+    return true;
+}
+
+bool PlaybackService::queueNext(const QueueTrack& track)
+{
+    if (!m_catalog.resolve(track.track) || !m_queue.insertNext(track))
+        return false;
+    emit queueChanged();
+    preloadNext();
     return true;
 }
 

@@ -12,4 +12,4 @@ Tell us what you found, how to reproduce it and which version you used. You will
 
 ## What is in scope
 
-Semplice works offline: it opens no network connections and has no accounts (the optional Discord status talks to the Discord app of the same computer through a local pipe). The interesting places are the files it reads: music files and their tags, pictures, and `.smpl` share packages from other people.
+Semplice works offline and has no accounts. It opens one network connection: once a day it asks the GitHub API for the latest release (only to tell the user that a newer version exists; the link it offers must lead to github.com, and nothing is downloaded or run). The optional Discord status talks to the Discord app of the same computer through a local pipe. The interesting places are the files it reads: music files and their tags, pictures, and `.smpl` share packages from other people.

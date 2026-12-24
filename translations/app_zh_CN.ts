@@ -4,17 +4,17 @@
 <context>
     <name>AlbumPage</name>
     <message>
-        <location filename="../src/qml/pages/AlbumPage.qml" line="79"/>
+        <location filename="../src/qml/pages/AlbumPage.qml" line="81"/>
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/AlbumPage.qml" line="88"/>
+        <location filename="../src/qml/pages/AlbumPage.qml" line="90"/>
         <source>Share</source>
         <translation>分享</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/AlbumPage.qml" line="96"/>
+        <location filename="../src/qml/pages/AlbumPage.qml" line="98"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
@@ -30,32 +30,32 @@
 <context>
     <name>ArtistPage</name>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="43"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="45"/>
         <source>Artist</source>
         <translation>艺术家</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="43"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="45"/>
         <source>Hidden Artist</source>
         <translation>已隐藏的艺术家</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="68"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="70"/>
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="77"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="79"/>
         <source>Share</source>
         <translation>分享</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="85"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="87"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/ArtistPage.qml" line="92"/>
+        <location filename="../src/qml/pages/ArtistPage.qml" line="94"/>
         <source>Add to Discography</source>
         <translation>添加到唱片目录</translation>
     </message>
@@ -320,7 +320,7 @@
     </message>
     <message>
         <location filename="../src/qml/pages/EditorPage.qml" line="549"/>
-        <location filename="../src/qml/pages/EditorPage.qml" line="573"/>
+        <location filename="../src/qml/pages/EditorPage.qml" line="591"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -330,7 +330,17 @@
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/EditorPage.qml" line="582"/>
+        <location filename="../src/qml/pages/EditorPage.qml" line="574"/>
+        <source>Adding %1 of %2</source>
+        <translation>正在添加第 %1 个，共 %2 个</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/EditorPage.qml" line="579"/>
+        <source>Cancel all</source>
+        <translation>全部取消</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/EditorPage.qml" line="600"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -464,12 +474,12 @@
 <context>
     <name>HomePage</name>
     <message>
-        <location filename="../src/qml/pages/HomePage.qml" line="73"/>
+        <location filename="../src/qml/pages/HomePage.qml" line="79"/>
         <source>Recently Played</source>
         <translation>最近播放</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/HomePage.qml" line="76"/>
+        <location filename="../src/qml/pages/HomePage.qml" line="82"/>
         <source>Albums and playlists you play appear here.</source>
         <translation>您播放过的专辑和播放列表会显示在这里。</translation>
     </message>
@@ -501,57 +511,62 @@
         <translation>前进</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="142"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="143"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="177"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="143"/>
+        <source>Settings - a new version is available</source>
+        <translation>设置 - 有新版本可用</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="189"/>
         <source>Shuffle</source>
         <translation>随机播放</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="187"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="199"/>
         <source>Previous</source>
         <translation>上一首</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="196"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="208"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="196"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="208"/>
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="206"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="218"/>
         <source>Next</source>
         <translation>下一首</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="215"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="227"/>
         <source>Repeat: off</source>
         <translation>重复：关</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="215"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="227"/>
         <source>Repeat: all</source>
         <translation>重复：全部</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="215"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="227"/>
         <source>Repeat: current track</source>
         <translation>重复：当前曲目</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="265"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="277"/>
         <source>Mute</source>
         <translation>静音</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="265"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="277"/>
         <source>Unmute</source>
         <translation>取消静音</translation>
     </message>
@@ -560,7 +575,7 @@
         <translation type="vanished">展开播放器</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/HotbarPanel.qml" line="283"/>
+        <location filename="../src/qml/panels/HotbarPanel.qml" line="295"/>
         <source>Queue</source>
         <translation>队列</translation>
     </message>
@@ -906,7 +921,7 @@
         <translation type="vanished">您的音乐将显示在这里。</translation>
     </message>
     <message>
-        <location filename="../src/qml/panels/MiddleHost.qml" line="107"/>
+        <location filename="../src/qml/panels/MiddleHost.qml" line="109"/>
         <source>This page is not available yet (#%1).</source>
         <translation>此页面暂不可用 (#%1)。</translation>
     </message>
@@ -990,24 +1005,34 @@
 <context>
     <name>PlaylistPage</name>
     <message>
-        <location filename="../src/qml/pages/PlaylistPage.qml" line="40"/>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="48"/>
         <source>Playlist</source>
         <translation>播放列表</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/PlaylistPage.qml" line="51"/>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="60"/>
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/PlaylistPage.qml" line="59"/>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="71"/>
+        <source>Sort and filter</source>
+        <translation>排序和筛选</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="85"/>
         <source>Share</source>
         <translation>分享</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/PlaylistPage.qml" line="66"/>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="92"/>
         <source>Edit</source>
         <translation>编辑</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/PlaylistPage.qml" line="105"/>
+        <source>No track fits the filter.</source>
+        <translation>没有符合筛选条件的曲目。</translation>
     </message>
     <message>
         <source>Title</source>
@@ -1162,7 +1187,7 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="216"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="349"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="387"/>
         <source>Window placement</source>
         <translation>窗口布局</translation>
     </message>
@@ -1193,8 +1218,8 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="253"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="316"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="365"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="354"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="403"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -1210,9 +1235,9 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="259"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="283"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="287"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="293"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="321"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="325"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="331"/>
         <source>Open</source>
         <translation>打开</translation>
     </message>
@@ -1233,11 +1258,13 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="267"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="284"/>
         <source>On</source>
         <translation>开</translation>
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="267"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="284"/>
         <source>Off</source>
         <translation>关</translation>
     </message>
@@ -1248,11 +1275,41 @@
     </message>
     <message>
         <location filename="../src/qml/pages/SettingsPage.qml" line="280"/>
+        <source>Updates</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="282"/>
+        <source>Check every day</source>
+        <translation>每天检查</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="289"/>
+        <source>New version</source>
+        <translation>新版本</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="292"/>
+        <source>Open GitHub</source>
+        <translation>打开 GitHub</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="296"/>
+        <source>Check now</source>
+        <translation>立即检查</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="312"/>
+        <source>Once a day, when Semplice starts, it asks GitHub whether a newer version is out. It never downloads or installs anything by itself. GitHub sees your IP address, like any website you visit.</source>
+        <translation>Semplice 每天启动时会向 GitHub 询问是否有新版本发布。它不会自行下载或安装任何内容。与您访问的任何网站一样，GitHub 能看到您的 IP 地址。</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="318"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="282"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="320"/>
         <source>GitHub</source>
         <translation>GitHub</translation>
     </message>
@@ -1261,28 +1318,28 @@
         <translation type="vanished">官方网站</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="286"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="324"/>
         <source>License</source>
         <translation>许可协议</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="290"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="328"/>
         <source>Support</source>
         <translation>支持</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="292"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="330"/>
         <source>Patreon</source>
         <translation>Patreon</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="305"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="343"/>
         <source>Version: %1</source>
         <translation>版本：%1</translation>
     </message>
     <message>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="324"/>
-        <location filename="../src/qml/pages/SettingsPage.qml" line="373"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="362"/>
+        <location filename="../src/qml/pages/SettingsPage.qml" line="411"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -1423,12 +1480,12 @@
 <context>
     <name>TrackMenuHost</name>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="20"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="21"/>
         <source>Add to playlist</source>
         <translation>添加到播放列表</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="21"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="22"/>
         <source>Add to album</source>
         <translation>添加到专辑</translation>
     </message>
@@ -1437,22 +1494,27 @@
         <translation type="vanished">添加到唱片目录</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="22"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="20"/>
+        <source>Add to queue</source>
+        <translation>添加到队列</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="23"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="23"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="24"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="24"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="25"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../src/qml/components/TrackMenuHost.qml" line="48"/>
+        <location filename="../src/qml/components/TrackMenuHost.qml" line="50"/>
         <source>Add as new playlist</source>
         <translation>添加为新播放列表</translation>
     </message>
@@ -1509,6 +1571,104 @@
         <location filename="../src/qml/components/TrackTableHeader.qml" line="30"/>
         <source>Time</source>
         <translation>时长</translation>
+    </message>
+</context>
+<context>
+    <name>TrackViewMenu</name>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="23"/>
+        <source>Sort</source>
+        <translation>排序</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="30"/>
+        <source>As in the playlist</source>
+        <translation>与播放列表相同</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="30"/>
+        <source>Newest year first</source>
+        <translation>年份新的在前</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="30"/>
+        <source>A to Z</source>
+        <translation>从 A 到 Z</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="39"/>
+        <source>Backwards</source>
+        <translation>倒序</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="39"/>
+        <source>Oldest year first</source>
+        <translation>年份旧的在前</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="39"/>
+        <source>Z to A</source>
+        <translation>从 Z 到 A</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="44"/>
+        <source>Playlist order</source>
+        <translation>播放列表顺序</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="44"/>
+        <source>Alphabetical</source>
+        <translation>按字母顺序</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="45"/>
+        <source>Artist</source>
+        <translation>艺术家</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="45"/>
+        <source>Year</source>
+        <translation>年份</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="57"/>
+        <source>Filter</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="59"/>
+        <source>Album</source>
+        <translation>专辑</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="59"/>
+        <source>Single</source>
+        <translation>单曲</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="60"/>
+        <source>EP</source>
+        <translation>EP</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="60"/>
+        <source>Live</source>
+        <translation>现场</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="61"/>
+        <source>Compilation</source>
+        <translation>合辑</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="61"/>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
+        <location filename="../src/qml/components/TrackViewMenu.qml" line="73"/>
+        <source>Reset</source>
+        <translation>重置</translation>
     </message>
 </context>
 <context>
@@ -1690,12 +1850,12 @@
 <context>
     <name>semplice::AlbumCardVm</name>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="257"/>
+        <location filename="../src/ui/CardVms.cpp" line="310"/>
         <source>Unsorted tracks</source>
         <translation>未分类曲目</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/CardVms.cpp" line="271"/>
+        <location filename="../src/ui/CardVms.cpp" line="324"/>
         <source>%n song(s)</source>
         <translation>
             <numerusform>%n 首歌曲</numerusform>
@@ -1723,37 +1883,37 @@
 <context>
     <name>semplice::ArtistCardVm</name>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="208"/>
+        <location filename="../src/ui/CardVms.cpp" line="261"/>
         <source>Albums</source>
         <translation>专辑</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="209"/>
+        <location filename="../src/ui/CardVms.cpp" line="262"/>
         <source>Singles</source>
         <translation>单曲</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="210"/>
+        <location filename="../src/ui/CardVms.cpp" line="263"/>
         <source>EP&apos;s</source>
         <translation>EP</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="211"/>
+        <location filename="../src/ui/CardVms.cpp" line="264"/>
         <source>Live</source>
         <translation>现场</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="212"/>
+        <location filename="../src/ui/CardVms.cpp" line="265"/>
         <source>Compilations</source>
         <translation>合辑</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="213"/>
+        <location filename="../src/ui/CardVms.cpp" line="266"/>
         <source>Other</source>
         <translation>其他</translation>
     </message>
     <message>
-        <location filename="../src/ui/CardVms.cpp" line="222"/>
+        <location filename="../src/ui/CardVms.cpp" line="275"/>
         <source>Unsorted tracks</source>
         <translation>未分类曲目</translation>
     </message>
@@ -1761,7 +1921,7 @@
 <context>
     <name>semplice::BannerVm</name>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="34"/>
+        <location filename="../src/ui/BannerVm.cpp" line="36"/>
         <source>%n track(s) could not be played and were skipped.</source>
         <translation>
             <numerusform>有 %n 首曲目无法播放，已跳过。</numerusform>
@@ -1817,80 +1977,90 @@
         <translation>歌词</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="36"/>
+        <location filename="../src/ui/BannerVm.cpp" line="29"/>
+        <source>Queue</source>
+        <translation>队列</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/BannerVm.cpp" line="38"/>
+        <source>This track will play next.</source>
+        <translation>这首曲目将接着播放。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/BannerVm.cpp" line="40"/>
         <source>The selected directory is not empty.</source>
         <translation>所选目录不是空的。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="38"/>
+        <location filename="../src/ui/BannerVm.cpp" line="42"/>
         <source>This folder does not exist any more.</source>
         <translation>此文件夹已不存在。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="40"/>
+        <location filename="../src/ui/BannerVm.cpp" line="44"/>
         <source>This library was created by a newer version of Semplice. Please update the app.</source>
         <translation>此音乐库由更新版本的 Semplice 创建。请更新应用。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="42"/>
+        <location filename="../src/ui/BannerVm.cpp" line="46"/>
         <source>The library could not be opened. Error %1</source>
         <translation>无法打开音乐库。错误 %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="44"/>
+        <location filename="../src/ui/BannerVm.cpp" line="48"/>
         <source>An operation that was interrupted last time has been completed.</source>
         <translation>上次中断的操作已完成。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="46"/>
+        <location filename="../src/ui/BannerVm.cpp" line="50"/>
         <source>This item could not be played.</source>
         <translation>无法播放此项目。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="48"/>
+        <location filename="../src/ui/BannerVm.cpp" line="52"/>
         <source>%n new file(s) were found and added to a new playlist.</source>
         <translation>
             <numerusform>发现 %n 个新文件，已添加到新播放列表。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="48"/>
+        <location filename="../src/ui/BannerVm.cpp" line="52"/>
         <source>The library is up to date.</source>
         <translation>音乐库已是最新。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="50"/>
+        <location filename="../src/ui/BannerVm.cpp" line="54"/>
         <source>The timed lyrics were saved into the file.</source>
         <translation>带时间轴的歌词已保存到文件中。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="52"/>
+        <location filename="../src/ui/BannerVm.cpp" line="56"/>
         <source>The lyrics could not be saved. Error %1</source>
         <translation>无法保存歌词。错误 %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="54"/>
+        <location filename="../src/ui/BannerVm.cpp" line="58"/>
         <source>%n track(s) were added from the shared file.</source>
         <translation>
             <numerusform>已从共享文件添加 %n 首曲目。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="56"/>
+        <location filename="../src/ui/BannerVm.cpp" line="60"/>
         <source>Lyric timing was added to %n track(s) you already had.</source>
         <translation>
             <numerusform>已为您原有的 %n 首曲目添加歌词时间轴。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ui/BannerVm.cpp" line="58"/>
+        <location filename="../src/ui/BannerVm.cpp" line="62"/>
         <source>Lyric timing could not be added to %n track(s). Import the file again to retry.</source>
         <translation>
             <numerusform>无法为 %n 首曲目添加歌词时间轴。请重新导入该文件。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="60"/>
+        <location filename="../src/ui/BannerVm.cpp" line="64"/>
         <source>Added from the shared file, using songs you already had.</source>
         <translation>已从分享文件添加，使用了您原有的歌曲。</translation>
     </message>
@@ -1901,52 +2071,52 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="62"/>
+        <location filename="../src/ui/BannerVm.cpp" line="66"/>
         <source>Everything in this file is already in your library.</source>
         <translation>此文件中的内容已全部在您的资料库中。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="64"/>
+        <location filename="../src/ui/BannerVm.cpp" line="68"/>
         <source>The file was saved.</source>
         <translation>文件已保存。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="66"/>
+        <location filename="../src/ui/BannerVm.cpp" line="70"/>
         <source>The file could not be created. Error %1</source>
         <translation>无法创建文件。错误 %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="68"/>
+        <location filename="../src/ui/BannerVm.cpp" line="72"/>
         <source>This file could not be imported. It may be damaged or made by a newer version. Error %1</source>
         <translation>无法导入此文件。它可能已损坏或由更新的版本创建。错误 %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="70"/>
+        <location filename="../src/ui/BannerVm.cpp" line="74"/>
         <source>Many files are missing, so nothing was removed. Is the drive connected?</source>
         <translation>许多文件缺失，因此未删除任何内容。驱动器已连接吗？</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="72"/>
+        <location filename="../src/ui/BannerVm.cpp" line="76"/>
         <source>Unable to add the artist/album/playlist. It already exists.</source>
         <translation>无法添加艺术家/专辑/播放列表：已存在。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="74"/>
+        <location filename="../src/ui/BannerVm.cpp" line="78"/>
         <source>This operation is not possible: the track exists nowhere else.</source>
         <translation>无法执行此操作：该曲目不存在于其他位置。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="76"/>
+        <location filename="../src/ui/BannerVm.cpp" line="80"/>
         <source>Something went wrong when you tried to edit this artist/playlist/album. Most likely, some fields are filled in incorrectly or not filled in at all.</source>
         <translation>编辑此艺术家/播放列表/专辑时出了点问题。很可能是某些字段填写不正确或未填写。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="77"/>
+        <location filename="../src/ui/BannerVm.cpp" line="81"/>
         <source>Something went wrong.</source>
         <translation>出了点问题。</translation>
     </message>
     <message>
-        <location filename="../src/ui/BannerVm.cpp" line="28"/>
+        <location filename="../src/ui/BannerVm.cpp" line="30"/>
         <source>Error %1</source>
         <translation>错误 %1</translation>
     </message>
@@ -2092,7 +2262,7 @@
 <context>
     <name>semplice::PlaylistCardVm</name>
     <message numerus="yes">
-        <location filename="../src/ui/CardVms.cpp" line="308"/>
+        <location filename="../src/ui/CardVms.cpp" line="363"/>
         <source>%n song(s)</source>
         <translation>
             <numerusform>%n 首歌曲</numerusform>
@@ -2102,20 +2272,40 @@
 <context>
     <name>semplice::SettingsVm</name>
     <message>
-        <location filename="../src/ui/SettingsVm.cpp" line="42"/>
-        <location filename="../src/ui/SettingsVm.cpp" line="52"/>
+        <location filename="../src/ui/SettingsVm.cpp" line="49"/>
+        <location filename="../src/ui/SettingsVm.cpp" line="59"/>
         <source>True White</source>
         <translation>纯白</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsVm.cpp" line="43"/>
+        <location filename="../src/ui/SettingsVm.cpp" line="50"/>
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../src/ui/SettingsVm.cpp" line="44"/>
+        <location filename="../src/ui/SettingsVm.cpp" line="51"/>
         <source>System</source>
         <translation>跟随系统</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsVm.cpp" line="224"/>
+        <source>Checking...</source>
+        <translation>正在检查...</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsVm.cpp" line="226"/>
+        <source>Version %1 is available.</source>
+        <translation>版本 %1 可用。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsVm.cpp" line="228"/>
+        <source>Could not reach GitHub. Are you online?</source>
+        <translation>无法连接 GitHub。请检查网络连接。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsVm.cpp" line="230"/>
+        <source>You have the latest version.</source>
+        <translation>您使用的是最新版本。</translation>
     </message>
 </context>
 <context>

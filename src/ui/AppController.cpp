@@ -298,7 +298,34 @@ AppController::AppController(ISettings& settings, ShellVm& shell, QObject* paren
     connect(&m_categoryVm, &CategoryVm::playAllRequested, this, [this](const QList<ContainerRef>& items, const QString& title, const QString& key) {
         requestCarousel(items, 0, true, title, key);
     });
+    // once a day, when the program starts: is a newer version out? (a moment later, so that the start itself is not slowed)
+    QTimer::singleShot(4000, this, [this] { m_settingsVm.checkForUpdatesIfDue(); });
+    connect(m_engine, &LibraryEngine::importPlanReady, this, [this](int token, const QVariantList& batches) {
+        if (token != m_planToken)
+            return;
+        m_planToken = 0;
+        const QVariantList urls = std::exchange(m_planUrls, {});
+        if (batches.size() < 2) {   // one album (or nothing to split): as it always was
+            m_skipPlan = true;
+            dropFiles(urls);
+            m_skipPlan = false;
+            return;
+        }
+        const int kind = m_nav.kind();
+        m_batchArtist = kind == NavigationVm::Artist ? m_nav.pageId() : 0;
+        m_batches.clear();
+        for (const QVariant& b : batches)
+            m_batches.append(b.toStringList());
+        m_batchActive = true;
+        startBatch(0);
+    });
     connect(&m_nav, &NavigationVm::pageChanged, this, [this] {
+        // leaving the editors by any other way than its own buttons gives the folders that wait up
+        if (m_batchActive && !m_batchMoving) {
+            const int k = m_nav.kind();
+            if (k != NavigationVm::AddAlbum && k != NavigationVm::AddPlaylist && k != NavigationVm::AddArtist)
+                clearBatches();
+        }
         if (m_nav.kind() == NavigationVm::Category)
             m_categoryVm.open(m_nav.pageText());
         else if (m_nav.kind() == NavigationVm::Artist)
@@ -680,6 +707,92 @@ void AppController::playFrom(int kind, qint64 id, int index)
     });
 }
 
+void AppController::playTracks(int kind, qint64 id, const QVariantList& trackIds, int index)
+{
+    if (static_cast<PlayKind>(kind) != PlayKind::Playlist)
+        return;
+    QList<TrackId> ids;
+    for (const QVariant& v : trackIds)
+        ids.append(TrackId(v.toLongLong()));
+    runRequest([id, ids, index](PlayRequestBuilder& builder) -> Result<PlayRequest> {
+        auto result = builder.playlistView(PlaylistId(id), ids);
+        if (result.ok())
+            result.value().startIndex = index;
+        return result;
+    });
+}
+
+void AppController::openZoom(const QString& source, bool round)
+{
+    if (source == m_zoomSource && round == m_zoomRound)
+        return;
+    if (!source.isEmpty())
+        closePopups();
+    m_zoomSource = source;
+    m_zoomRound = round;
+    emit zoomChanged();
+}
+
+void AppController::startBatch(int index)
+{
+    m_batchIndex = index;
+    const bool was = m_batchMoving;
+    m_batchMoving = true;
+    open(NavigationVm::AddAlbum, 0);
+    if (m_batchArtist > 0)
+        m_editor.setPreselectedArtist(m_batchArtist);
+    QVariantList urls;
+    for (const QString& f : m_batches.at(index))
+        urls.append(QUrl::fromLocalFile(f));
+    m_editor.addFiles(urls);
+    m_batchMoving = was;
+    emit batchChanged();
+}
+
+void AppController::clearBatches()
+{
+    if (!m_batchActive)
+        return;
+    m_batchActive = false;
+    m_batches.clear();
+    m_batchIndex = 0;
+    emit batchChanged();
+}
+
+void AppController::cancelEditor()
+{
+    m_batchMoving = true;
+    m_nav.back();
+    if (m_batchActive && m_batchIndex + 1 < m_batches.size())
+        startBatch(m_batchIndex + 1);
+    else
+        clearBatches();
+    m_batchMoving = false;
+}
+
+void AppController::cancelAllImports()
+{
+    m_batchMoving = true;
+    clearBatches();
+    m_nav.back();
+    m_batchMoving = false;
+}
+
+void AppController::queueNext(qint64 trackId, int containerKind, qint64 containerId)
+{
+    if (!m_playback)
+        return;
+    PlaybackService& service = m_playback->service;
+    if (service.queue().isEmpty()) {   // nothing plays: there is no queue to join, so this track starts it
+        play(static_cast<int>(PlayKind::Track), trackId);
+        return;
+    }
+    if (service.queueNext({TrackId(trackId), containerId, static_cast<ContainerKind>(containerKind)}))
+        m_banners.info(QStringLiteral("queued_next"));
+    else
+        m_banners.error(QStringLiteral("cannot_play"));
+}
+
 void AppController::operate(int operation, qint64 a, qint64 b, const QString& text)
 {
     const int token = ++m_nextToken;
@@ -879,7 +992,17 @@ void AppController::finishSave(EditorVm& owner, const OperationResult& result)
     }
     const bool added = !owner.editing();
     const QString entity = owner.entity();
+    const bool inQueue = &owner == &m_editor && m_batchActive && added;
+    m_batchMoving = true;
     m_nav.back();
+    if (inQueue && m_batchIndex + 1 < m_batches.size()) {   // the next folder comes up
+        startBatch(m_batchIndex + 1);
+        m_batchMoving = false;
+        return;
+    }
+    m_batchMoving = false;
+    if (inQueue)
+        clearBatches();
     if (added) {
         const int kind = entity == QLatin1String("artist") ? NavigationVm::Artist : entity == QLatin1String("album") ? NavigationVm::Album : NavigationVm::Playlist;
         m_nav.open(kind, result.id);
@@ -1037,6 +1160,24 @@ void AppController::dropFiles(const QVariantList& allUrls)
         open(NavigationVm::AddAlbum, 0);
         m_editor.choosePicture(picture);
         return;
+    }
+    // a dropped folder may hold several albums: they are added one by one (not on a page that takes the files as they are)
+    if (!m_skipPlan && picture.isEmpty() && !m_batchActive && kind != NavigationVm::AddAlbum && kind != NavigationVm::AddPlaylist &&
+        kind != NavigationVm::EditAlbum && kind != NavigationVm::EditPlaylist && kind != NavigationVm::Album && kind != NavigationVm::Playlist) {
+        bool folder = false;
+        QStringList paths;
+        for (const QVariant& v : urls) {
+            const QUrl u = v.toUrl();
+            const QString p = u.isLocalFile() ? u.toLocalFile() : v.toString();
+            folder = folder || QFileInfo(p).isDir();
+            paths << p;
+        }
+        if (folder) {
+            m_planToken = ++m_nextToken;
+            m_planUrls = allUrls;
+            QMetaObject::invokeMethod(m_engine, "planImport", Qt::QueuedConnection, Q_ARG(int, m_planToken), Q_ARG(QStringList, paths));
+            return;
+        }
     }
     switch (kind) {
     case NavigationVm::AddAlbum:

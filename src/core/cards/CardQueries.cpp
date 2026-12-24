@@ -102,6 +102,8 @@ Result<TrackRow> CardQueries::track(TrackId id)
                     row.albumId = a.value()->id.value;
                     row.albumTitle = a.value()->title;
                     row.coverPath = a.value()->coverPath;
+                    row.albumType = static_cast<int>(a.value()->type);
+                    row.year = a.value()->date.year;
                 }
             }
         }

@@ -8,6 +8,12 @@
 #include <QUrl>
 #include <QVariantList>
 
+#include <memory>
+
+namespace semplice::platform {
+class UpdateChecker;
+}
+
 namespace semplice {
 
 // The Settings page (UI doc p.49-50, Figma "Middle window all conditions"): language, name, theme, library folder,
@@ -16,6 +22,12 @@ namespace semplice {
 class SettingsVm : public QObject {
     Q_OBJECT
     Q_PROPERTY(QVariantList languages READ languages CONSTANT FINAL)       // [{ code, name }] (names in their own language)
+    // the daily check for a newer version on GitHub (nothing is downloaded: the owner is only told, and sent to the page)
+    Q_PROPERTY(bool updateCheckEnabled READ updateCheckEnabled WRITE setUpdateCheckEnabled NOTIFY updateChanged FINAL)
+    Q_PROPERTY(bool updateAvailable READ updateAvailable NOTIFY updateChanged FINAL)
+    Q_PROPERTY(QString latestVersion READ latestVersion NOTIFY updateChanged FINAL)
+    Q_PROPERTY(bool updateChecking READ updateChecking NOTIFY updateChanged FINAL)
+    Q_PROPERTY(QString updateStatus READ updateStatus NOTIFY updateChanged FINAL)
     Q_PROPERTY(QString version READ version CONSTANT FINAL)                  // "0.10", shown in the footer
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY changed FINAL)
     Q_PROPERTY(QString languageName READ languageName NOTIFY changed FINAL)
@@ -43,6 +55,7 @@ class SettingsVm : public QObject {
     Q_PROPERTY(bool discordEnabled READ discordEnabled WRITE setDiscordEnabled NOTIFY discordChanged FINAL)
 public:
     explicit SettingsVm(ISettings& settings, QObject* parent = nullptr);
+    ~SettingsVm() override;   // (the update checker is an incomplete type here)
 
     QVariantList languages() const;
     QString language() const { return m_language; }
@@ -71,6 +84,16 @@ public:
     QStringList layoutOrder() const { return m_layoutOrder; }
     bool layoutQueueAbove() const { return m_layoutQueueAbove; }
     bool layoutHotbarTop() const { return m_layoutHotbarTop; }
+    bool updateCheckEnabled() const;
+    void setUpdateCheckEnabled(bool enabled);
+    bool updateAvailable() const { return m_updateAvailable; }
+    QString latestVersion() const { return m_latestVersion; }
+    bool updateChecking() const { return m_updateChecking; }
+    QString updateStatus() const;
+    // at the start of the program: asks GitHub if the last answer is a day old (only when the license is accepted and the owner did not switch it off)
+    void checkForUpdatesIfDue();
+    Q_INVOKABLE void checkForUpdates();     // the button in the settings: always asks, and says what came of it
+    Q_INVOKABLE void openReleasePage() const;
     QString discordApplicationId() const;
     bool discordAvailable() const { return !discordApplicationId().isEmpty(); }
     bool discordEnabled() const;
@@ -97,6 +120,7 @@ signals:
     void changed();
     void layoutChanged();
     void discordChanged();
+    void updateChanged();
     void rescanChanged();
     void saved();                    // the name changed: greetings refresh
     void changeFolderRequested();    // QML opens the folder dialog (it owns the FolderDialog)
@@ -109,6 +133,16 @@ public slots:
 
 private:
     void loadLayout();
+    void startUpdateCheck(bool manual);
+    void loadUpdateState();
+    std::unique_ptr<platform::UpdateChecker> m_updates;   // made when it is first needed
+    bool m_updateAvailable = false;
+    bool m_updateChecking = false;
+    bool m_manualCheck = false;      // the running check was asked for by the owner
+    bool m_updateFailed = false;      // the last manual check got no answer
+    bool m_updateUpToDate = false;    // the last check found nothing newer
+    QString m_latestVersion;
+    QString m_releaseUrl;
     QStringList m_layoutOrder{QStringLiteral("library"), QStringLiteral("main"), QStringLiteral("right")};
     bool m_layoutQueueAbove = false;
     bool m_layoutHotbarTop = false;

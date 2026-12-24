@@ -71,7 +71,7 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+F"; onActivated: hotbar.focusSearch() }
     Shortcut { sequence: "Alt+Left"; onActivated: root.app.nav.back() }
     Shortcut { sequence: "Alt+Right"; onActivated: root.app.nav.forward() }
-    Shortcut { sequence: "Escape"; onActivated: root.app.lyrics.syncing ? root.app.lyrics.cancelSync() : root.app.popup === "" && root.fullPlayer ? root.setFullPlayer(false) : root.app.closePopups() }
+    Shortcut { sequence: "Escape"; onActivated: root.app.zoomSource !== "" ? root.app.closeZoom() : root.app.lyrics.syncing ? root.app.lyrics.cancelSync() : root.app.popup === "" && root.fullPlayer ? root.setFullPlayer(false) : root.app.closePopups() }
 
     // Fixed-proportion zones (no splitters in v1.0): library | middle | right column, hotbar below.
     TitleBar {
@@ -139,10 +139,11 @@ ApplicationWindow {
         Item {
             id: panelsLayer
             anchors.fill: parent
-            layer.enabled: root.app.startup !== root.stateReady
+            // blurred while no library is open and behind a picture shown large
+            layer.enabled: root.app.startup !== root.stateReady || zoom.visible
             layer.effect: MultiEffect {
                 blurEnabled: true
-                blur: 1.0
+                blur: root.app.startup !== root.stateReady ? 1.0 : zoom.progress
                 blurMax: 40
             }
 
@@ -234,6 +235,16 @@ ApplicationWindow {
                 app: root.app
                 onExitRequested: root.setFullPlayer(false)
             }
+        }
+
+        ZoomOverlay {   // a cover or an artist's picture, large: the panels behind it are blurred
+            id: zoom
+            anchors.fill: parent
+            anchors.margins: -Theme.gap
+            z: 65
+            source: root.app.zoomSource
+            round: root.app.zoomRound
+            onCloseRequested: root.app.closeZoom()
         }
 
         Rectangle {   // the dark of the way in and out of the full-screen player
